@@ -1,4 +1,4 @@
-# Kamus gaul warganetizer-indonesia
+# Kamus gaul warganetizer
 
 Leksikon ini disusun dari hitungan langsung di empat platform pada 24 Desember 2026 (post X
 yang terbaca bertanggal Oktober 2026). Rinciannya ada di folder `riset/`. Isinya bukan

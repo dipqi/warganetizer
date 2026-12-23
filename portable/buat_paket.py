@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 """
-buat_paket.py - membuat semua paket warganetizer-indonesia dari berkas di repo.
+buat_paket.py - membuat semua paket warganetizer dari berkas di repo.
 
 Diadaptasi dari portable/buat_paket.py milik humanizer-indonesia 1.7.3 (Pribadi Mumpuni
 Adhi, MIT). Semua paket dibangkitkan dari sumber yang sama, sehingga tidak ada aturan
 yang dicabangkan antar-penyedia AI.
 
-1. warganetizer-indonesia.skill, beserta folder skill/warganetizer-indonesia/
+1. warganetizer.skill, beserta folder skill/warganetizer/
    Paket utama, untuk Claude. Berkas .skill adalah ZIP dengan folder skill di akarnya:
    SKILL.md, references/, scripts/, LICENSE. Diunggah ke Claude (web, desktop, HP) atau
    foldernya disalin ke direktori skill Claude Code. Folder yang sama dibaca agen lain
    yang mengikuti format Agent Skills.
 
-2. warganetizer-indonesia-satu-berkas.md
+2. warganetizer-satu-berkas.md
    Untuk AI apa pun yang tidak punya sistem skill: instruksi dan semua rujukan dalam satu
    berkas Markdown, ditempel sebagai prompt sistem atau dilampirkan ke percakapan.
 
-3. warganetizer-indonesia-portable.zip
+3. warganetizer-portable.zip
    ZIP datar untuk Project ChatGPT, Custom GPT, dan Gem di Gemini. INSTRUKSI.md ditempel
    ke kolom instruksi, berkas lainnya diunggah satu per satu.
 
-4. warganetizer-indonesia-gemini-skill.zip, beserta folder gemini/warganetizer-indonesia/
+4. warganetizer-gemini-skill.zip, beserta folder gemini/warganetizer/
    Skill untuk aplikasi Gemini. Semua berkas di akar, tanpa subfolder dan tanpa skrip,
    mengikuti temuan upstream bahwa Gemini Chat menolak menjalankan skill yang memuat
    skrip (uji 18 November 2026 pada humanizer-indonesia, belum diuji ulang di sini).
@@ -41,7 +41,7 @@ AKAR = PORTABLE.parent
 DIST = PORTABLE / "dist"
 RUJUKAN = AKAR / "references"
 
-NAMA = "warganetizer-indonesia"
+NAMA = "warganetizer"
 SKILL = AKAR / "SKILL.md"
 INSTRUKSI = PORTABLE / "INSTRUKSI.md"
 METRIK = AKAR / "scripts" / "metrik_sosmed.py"

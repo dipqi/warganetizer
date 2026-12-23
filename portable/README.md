@@ -1,4 +1,4 @@
-# Memakai warganetizer-indonesia di luar Claude
+# Memakai warganetizer di luar Claude
 
 Folder ini berisi instruksi portabel dan pembuat paket untuk semua penyedia AI. Pemasangan
 di Claude, yang menjadi sasaran utama, dan di agen berformat Agent Skills ada di
@@ -30,10 +30,10 @@ Hasilnya ada di `portable/dist/` (tidak ikut di-commit):
 
 | Keluaran | Untuk | Isi |
 |---|---|---|
-| `warganetizer-indonesia-portable.zip` | ChatGPT dan Gem | Dua belas berkas tanpa folder: `INSTRUKSI.md`, `SKILL.md`, delapan berkas rujukan, `metrik_sosmed.py`, `LICENSE` |
-| `warganetizer-indonesia.skill` dan folder `skill/warganetizer-indonesia/` | Claude dan agen berformat Agent Skills | `SKILL.md`, `references/` (delapan berkas), `scripts/metrik_sosmed.py`, `LICENSE` |
-| `warganetizer-indonesia-satu-berkas.md` | AI apa pun tanpa sistem skill | Instruksi, aturan lengkap, dan delapan berkas rujukan dalam satu berkas |
-| `warganetizer-indonesia-gemini-skill.zip` dan folder `gemini/warganetizer-indonesia/` | Skill aplikasi Gemini | `SKILL.md` (dibangkitkan dari `INSTRUKSI.md`), `aturan-lengkap.md`, delapan berkas rujukan, `LICENSE.txt` |
+| `warganetizer-portable.zip` | ChatGPT dan Gem | Dua belas berkas tanpa folder: `INSTRUKSI.md`, `SKILL.md`, delapan berkas rujukan, `metrik_sosmed.py`, `LICENSE` |
+| `warganetizer.skill` dan folder `skill/warganetizer/` | Claude dan agen berformat Agent Skills | `SKILL.md`, `references/` (delapan berkas), `scripts/metrik_sosmed.py`, `LICENSE` |
+| `warganetizer-satu-berkas.md` | AI apa pun tanpa sistem skill | Instruksi, aturan lengkap, dan delapan berkas rujukan dalam satu berkas |
+| `warganetizer-gemini-skill.zip` dan folder `gemini/warganetizer/` | Skill aplikasi Gemini | `SKILL.md` (dibangkitkan dari `INSTRUKSI.md`), `aturan-lengkap.md`, delapan berkas rujukan, `LICENSE.txt` |
 
 Delapan berkas rujukan: `id-sosmed-tells.md`, `kamus-gaul.md`, `saringan.md`,
 `voice-threads.md`, `voice-x.md`, `voice-fbgroup.md`, `voice-tiktok-komentar.md`,
@@ -80,15 +80,15 @@ Pakai jalur ini bila editor Custom GPT masih tersedia di akun Anda.
 ## Gemini melalui skill
 
 1. Jalankan `buat_paket.py`.
-2. Di Gemini, buka pengelola skill dan unggah `warganetizer-indonesia-gemini-skill.zip`,
-   atau folder `gemini/warganetizer-indonesia/` bila unggah folder tersedia.
-3. Di chat, ketik `@`, pilih warganetizer-indonesia, lalu tempel teks dan sebut platform
+2. Di Gemini, buka pengelola skill dan unggah `warganetizer-gemini-skill.zip`,
+   atau folder `gemini/warganetizer/` bila unggah folder tersedia.
+3. Di chat, ketik `@`, pilih warganetizer, lalu tempel teks dan sebut platform
    serta modenya.
 
 ## Gemini melalui Gem
 
 Untuk akun yang Gem-nya belum dipindahkan ke skill: tempel `INSTRUKSI.md` ke
-**Instructions** dan unggah berkas lain dari `warganetizer-indonesia-portable.zip` ke
+**Instructions** dan unggah berkas lain dari `warganetizer-portable.zip` ke
 **Knowledge**. Kode di berkas Knowledge tidak dijalankan, jadi metrik ditulis *tidak
 diukur*.
 
@@ -97,7 +97,7 @@ diukur*.
 Untuk chatbot atau API yang tidak punya Project, Knowledge, atau skill:
 
 1. Jalankan `buat_paket.py`.
-2. Lampirkan `warganetizer-indonesia-satu-berkas.md` ke percakapan dan tulis "ikuti berkas
+2. Lampirkan `warganetizer-satu-berkas.md` ke percakapan dan tulis "ikuti berkas
    ini", atau jadikan isinya prompt sistem.
 3. Sebut platform dan modenya seperti biasa.
 
@@ -125,7 +125,7 @@ Instruksi sudah menangani nama `metrik_sosmed.py.txt`.
 
 ## Uji setelah memasang
 
-1. Tanya "warganetizer-indonesia versi berapa". Jawabannya harus sama dengan baris versi di
+1. Tanya "warganetizer versi berapa". Jawabannya harus sama dengan baris versi di
    `SKILL.md`.
 2. Beri satu pengumuman formal berisi angka dan tanggal, minta versi Threads mode
    disaring. Periksa: semua angka dan tanggal masih ada, tidak ada umpatan, tidak ada

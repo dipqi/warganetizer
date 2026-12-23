@@ -1,14 +1,14 @@
 ---
-name: warganetizer-indonesia
+name: warganetizer
 description: "Menulis ulang teks apa pun (keluaran AI, pengumuman, berita, tulisan formal) menjadi bahasa warganet Indonesia yang sebenarnya di Threads, X, Facebook Groups, atau komentar TikTok, tanpa mengubah isi. Dua mode: disaring (tanpa umpatan) dan lepas. Trigger: /warganetizer, bikin versi sosmed, bahasa gaul, biar kayak orang ngetwit, jadiin komentar tiktok, bahasa threads, bikin santai kayak warganet, cek gaya sosmed. Pakai skill ini setiap kali pengguna minta teks dibuat terdengar seperti orang Indonesia di sosmed atau minta draf sosmednya dicek, walau nama skill tidak disebut."
 license: MIT
 compatibility: "Langkah mengukur memakai Python 3 (pustaka standar). Tanpa Python, langkah itu ditulis tidak diukur dan sisanya tetap jalan."
 ---
 
-# Warganetizer Indonesia
+# Warganetizer
 
 **Versi 0.1.0, 24 Desember 2026.** Untuk memastikan versi mana yang aktif, tanya saja
-"warganetizer-indonesia versi berapa" dan jawabannya diambil dari baris ini.
+"warganetizer versi berapa" dan jawabannya diambil dari baris ini.
 
 Turunan dari [humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) 1.7.3
 karya Pribadi Mumpuni Adhi (lisensi MIT). Kerangka delapan langkah, gagasan preset suara

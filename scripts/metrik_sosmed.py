@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 metrik_sosmed.py - pengukur gaya teks sosmed bahasa Indonesia untuk skill
-warganetizer-indonesia.
+warganetizer.
 
 Versi 0.1 (skill 0.1.0), 24 Desember 2026. Diadaptasi dari scripts/metrik.py milik
 humanizer-indonesia 1.7.3 (Pribadi Mumpuni Adhi, MIT). Yang dipertahankan: bentuk dict

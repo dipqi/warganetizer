@@ -1,4 +1,4 @@
-# Warganetizer Indonesia
+# Warganetizer
 
 Skill untuk menulis ulang teks apa pun menjadi bahasa warganet Indonesia yang sebenarnya:
 balasan Threads, balasan X, komentar grup Facebook, atau komentar TikTok. Isi dan faktanya
@@ -85,7 +85,7 @@ Tiga temuan yang paling mengubah cara skill ini menulis:
 Skill ini dibuat untuk Claude lebih dulu, lalu dikemas ulang untuk agen dan chatbot lain.
 
 **Cara tercepat:** unduh paket yang sudah jadi dari
-[halaman rilis](https://github.com/dipqi/warganetizer-indonesia/releases/latest), lalu ikuti
+[halaman rilis](https://github.com/dipqi/warganetizer/releases/latest), lalu ikuti
 bagian untuk AI yang kamu pakai di bawah.
 
 Untuk membangun sendiri, semua paket dibangkitkan dari sumber yang sama dengan satu
@@ -99,34 +99,34 @@ Hasilnya ada di `portable/dist/`:
 
 | Dipakai di | Paket | Skrip metrik |
 |---|---|---|
-| **Claude** (web, desktop, HP) | `warganetizer-indonesia.skill` | Jalan bila eksekusi kode aktif |
-| **Claude Code** dan Claude Agent SDK | folder `skill/warganetizer-indonesia/` | Jalan |
-| Agen lain berformat Agent Skills | folder `skill/warganetizer-indonesia/` | Bergantung agennya |
-| ChatGPT (Project, Custom GPT) dan Gem | `warganetizer-indonesia-portable.zip` | Jalan bila alat Python tersedia |
-| Aplikasi Gemini (skill) | `warganetizer-indonesia-gemini-skill.zip` | Tidak disertakan |
-| AI lain apa pun | `warganetizer-indonesia-satu-berkas.md` | Tidak disertakan |
+| **Claude** (web, desktop, HP) | `warganetizer.skill` | Jalan bila eksekusi kode aktif |
+| **Claude Code** dan Claude Agent SDK | folder `skill/warganetizer/` | Jalan |
+| Agen lain berformat Agent Skills | folder `skill/warganetizer/` | Bergantung agennya |
+| ChatGPT (Project, Custom GPT) dan Gem | `warganetizer-portable.zip` | Jalan bila alat Python tersedia |
+| Aplikasi Gemini (skill) | `warganetizer-gemini-skill.zip` | Tidak disertakan |
+| AI lain apa pun | `warganetizer-satu-berkas.md` | Tidak disertakan |
 
 ### Claude (utama)
 
-**Claude di web, desktop, dan HP.** Unggah `warganetizer-indonesia.skill` lewat pengaturan
-Skills. Berkas itu arsip ZIP dengan folder `warganetizer-indonesia/` di akarnya; bila
+**Claude di web, desktop, dan HP.** Unggah `warganetizer.skill` lewat pengaturan
+Skills. Berkas itu arsip ZIP dengan folder `warganetizer/` di akarnya; bila
 pengunggah menolak ekstensi `.skill`, ganti namanya menjadi `.zip` tanpa mengubah isinya.
 
 **Claude Code, lewat plugin.** Repo ini juga berlaku sebagai marketplace plugin. Jalankan
 dua perintah ini di dalam Claude Code:
 
 ```
-/plugin marketplace add dipqi/warganetizer-indonesia
-/plugin install warganetizer-indonesia@dipqi
+/plugin marketplace add dipqi/warganetizer
+/plugin install warganetizer@dipqi
 ```
 
 Di Claude Code 2.1.275 atau lebih baru, cukup satu perintah:
 
 ```
-/plugin install warganetizer-indonesia --marketplace dipqi/warganetizer-indonesia
+/plugin install warganetizer --marketplace dipqi/warganetizer
 ```
 
-Skill-nya lalu muncul sebagai `warganetizer-indonesia:warganetizer-indonesia`. Manifesnya
+Skill-nya lalu muncul sebagai `warganetizer:warganetizer`. Manifesnya
 ada di `.claude-plugin/` dan sudah lolos `claude plugin validate`; pemasangan dari GitHub
 belum diuji.
 
@@ -134,18 +134,18 @@ belum diuji.
 di-clone ke direktori skill pribadi:
 
 ```bash
-git clone https://github.com/dipqi/warganetizer-indonesia.git ~/.claude/skills/warganetizer-indonesia
+git clone https://github.com/dipqi/warganetizer.git ~/.claude/skills/warganetizer
 ```
 
 Di Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/dipqi/warganetizer-indonesia.git "$env:USERPROFILE\.claude\skills\warganetizer-indonesia"
+git clone https://github.com/dipqi/warganetizer.git "$env:USERPROFILE\.claude\skills\warganetizer"
 ```
 
 Untuk memperbarui, jalankan `git pull` di folder itu. Supaya hanya berlaku di satu
-proyek, clone ke `.claude/skills/warganetizer-indonesia` di dalam proyek tersebut. Bila
-ingin folder yang lebih ramping, salin `portable/dist/skill/warganetizer-indonesia/`
+proyek, clone ke `.claude/skills/warganetizer` di dalam proyek tersebut. Bila
+ingin folder yang lebih ramping, salin `portable/dist/skill/warganetizer/`
 hasil `buat_paket.py`, atau ekstrak berkas `.skill` dari halaman rilis.
 
 Folder skill hasil `buat_paket.py` hanya memuat yang dibaca saat bekerja: `SKILL.md`,
@@ -176,7 +176,7 @@ Lihat [`portable/README.md`](portable/README.md). Kedua paket itu belum diuji pa
 
 ### AI lain apa pun
 
-`warganetizer-indonesia-satu-berkas.md` memuat instruksi dan semua rujukan dalam satu
+`warganetizer-satu-berkas.md` memuat instruksi dan semua rujukan dalam satu
 berkas Markdown (sekitar 65 KB). Pakai salah satu cara:
 
 - **Chatbot** (DeepSeek, Grok, Copilot, Meta AI, Qwen, dan lainnya): lampirkan berkas itu
@@ -244,4 +244,4 @@ akademik, bahan ajar, dan esai, pakai humanizer.
 [MIT](LICENSE). Bebas dipakai, diubah, dan disebarkan, termasuk untuk keperluan komersial,
 selama berkas `LICENSE` ikut disertakan. Berkas itu memuat dua baris hak cipta: Pribadi
 Mumpuni Adhi untuk humanizer-indonesia sebagai karya asal, dan dipqi untuk
-warganetizer-indonesia.
+warganetizer.

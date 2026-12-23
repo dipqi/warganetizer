@@ -1,10 +1,10 @@
 {
-  "name": "warganetizer-indonesia",
+  "name": "warganetizer",
   "version": "0.1.0",
   "description": "Menulis ulang teks apa pun menjadi bahasa warganet Indonesia di Threads, X, Facebook Groups, dan komentar TikTok tanpa mengubah isinya. Dua mode: disaring dan lepas.",
   "author": { "name": "dipqi" },
-  "homepage": "https://github.com/dipqi/warganetizer-indonesia",
-  "repository": "https://github.com/dipqi/warganetizer-indonesia",
+  "homepage": "https://github.com/dipqi/warganetizer",
+  "repository": "https://github.com/dipqi/warganetizer",
   "license": "MIT",
   "keywords": ["bahasa-indonesia", "indonesian", "social-media", "writing", "skill"]
 }

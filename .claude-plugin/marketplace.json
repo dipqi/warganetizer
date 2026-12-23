@@ -1,12 +1,12 @@
 {
   "name": "dipqi",
-  "description": "Skill bahasa Indonesia dari dipqi. Saat ini berisi warganetizer-indonesia.",
+  "description": "Skill bahasa Indonesia dari dipqi. Saat ini berisi warganetizer.",
   "owner": {
     "name": "dipqi"
   },
   "plugins": [
     {
-      "name": "warganetizer-indonesia",
+      "name": "warganetizer",
       "source": "./",
       "description": "Skill untuk menulis ulang teks menjadi bahasa warganet Indonesia per platform, dengan mode disaring dan lepas."
     }
