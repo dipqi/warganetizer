@@ -1,25 +1,32 @@
 #!/usr/bin/env python3
 """
-buat_paket.py - membuat paket portabel humanizer-indonesia untuk ChatGPT dan Gemini.
+buat_paket.py - membuat semua paket warganetizer-indonesia dari berkas di repo.
 
-Dua paket dibuat dari berkas yang sedang ada di repo, sehingga isinya selalu sama
-dengan versi skill di repo dan tidak ada aturan yang dicabangkan.
+Diadaptasi dari portable/buat_paket.py milik humanizer-indonesia 1.7.3 (Pribadi Mumpuni
+Adhi, MIT). Semua paket dibangkitkan dari sumber yang sama, sehingga tidak ada aturan
+yang dicabangkan antar-penyedia AI.
 
-1. humanizer-indonesia-portable.zip
-   ZIP datar untuk Project ChatGPT, Custom GPT, dan Gem di Gemini (selama akun belum
-   berpindah ke skill). INSTRUKSI.md ditempel ke kolom instruksi, berkas lainnya
-   diunggah satu per satu.
+1. warganetizer-indonesia.skill, beserta folder skill/warganetizer-indonesia/
+   Paket utama, untuk Claude. Berkas .skill adalah ZIP dengan folder skill di akarnya:
+   SKILL.md, references/, scripts/, LICENSE. Diunggah ke Claude (web, desktop, HP) atau
+   foldernya disalin ke direktori skill Claude Code. Folder yang sama dibaca agen lain
+   yang mengikuti format Agent Skills.
 
-2. humanizer-indonesia-gemini-skill.zip, beserta folder humanizer-indonesia/
-   Skill Gemini (pengganti Gem sejak 17 November 2026). SKILL.md di akar paket
-   dibangkitkan dari frontmatter SKILL.md repo dan isi INSTRUKSI.md. Aturan lengkap
-   dari SKILL.md repo ikut sebagai aturan-lengkap.md. Semua berkas berada di akar,
-   tanpa subfolder, sama dengan susunan ZIP yang diunduh dari Gemini. metrik.py tidak
-   disertakan, karena pada uji 18 November 2026 Gemini Chat menolak menjalankan skill
-   yang memuat skrip; rujukan ke metrik.py di instruksi ikut disesuaikan.
+2. warganetizer-indonesia-satu-berkas.md
+   Untuk AI apa pun yang tidak punya sistem skill: instruksi dan semua rujukan dalam satu
+   berkas Markdown, ditempel sebagai prompt sistem atau dilampirkan ke percakapan.
+
+3. warganetizer-indonesia-portable.zip
+   ZIP datar untuk Project ChatGPT, Custom GPT, dan Gem di Gemini. INSTRUKSI.md ditempel
+   ke kolom instruksi, berkas lainnya diunggah satu per satu.
+
+4. warganetizer-indonesia-gemini-skill.zip, beserta folder gemini/warganetizer-indonesia/
+   Skill untuk aplikasi Gemini. Semua berkas di akar, tanpa subfolder dan tanpa skrip,
+   mengikuti temuan upstream bahwa Gemini Chat menolak menjalankan skill yang memuat
+   skrip (uji 18 November 2026 pada humanizer-indonesia, belum diuji ulang di sini).
 
 Pakai, dari akar repo atau dari folder portable:
-    python3 portable/buat_paket.py
+    python portable/buat_paket.py
 
 Hasil ada di portable/dist/.
 """
@@ -32,48 +39,54 @@ import zipfile
 PORTABLE = pathlib.Path(__file__).resolve().parent
 AKAR = PORTABLE.parent
 DIST = PORTABLE / "dist"
+RUJUKAN = AKAR / "references"
 
+NAMA = "warganetizer-indonesia"
 SKILL = AKAR / "SKILL.md"
 INSTRUKSI = PORTABLE / "INSTRUKSI.md"
-TELLS = AKAR / "references" / "id-ai-tells.md"
-VOICE = AKAR / "references" / "voice-prib-id.md"
-METRIK = AKAR / "scripts" / "metrik.py"
+METRIK = AKAR / "scripts" / "metrik_sosmed.py"
 LISENSI = AKAR / "LICENSE"
 
-BERKAS_CHATGPT = [
-    (INSTRUKSI, "INSTRUKSI.md"),
-    (SKILL, "SKILL.md"),
-    (TELLS, "id-ai-tells.md"),
-    (VOICE, "voice-prib-id.md"),
-    (METRIK, "metrik.py"),
-    (LISENSI, "LICENSE"),
+BERKAS_RUJUKAN = [
+    "id-sosmed-tells.md",
+    "kamus-gaul.md",
+    "saringan.md",
+    "voice-threads.md",
+    "voice-x.md",
+    "voice-fbgroup.md",
+    "voice-tiktok-komentar.md",
+    "voice-template-sosmed.md",
 ]
 
 NAMA_ATURAN = "aturan-lengkap.md"
 
-# Penyesuaian INSTRUKSI.md untuk skill Gemini tanpa metrik.py. Setiap potongan harus
-# ditemukan tepat satu kali; jika INSTRUKSI.md berubah, skrip berhenti dan potongan ini
-# perlu diperbarui.
-GANTI_GEMINI = [
+# Batas frontmatter menurut spesifikasi Agent Skills yang dipakai Claude.
+KUNCI_BOLEH = {"name", "description", "license", "allowed-tools", "metadata", "compatibility"}
+MAKS_NAMA, MAKS_DESKRIPSI, MAKS_KOMPATIBILITAS = 64, 1024, 500
+
+# Penyesuaian INSTRUKSI.md untuk paket tanpa skrip. Setiap potongan harus ditemukan tepat
+# satu kali; jika INSTRUKSI.md berubah, skrip berhenti dan potongan ini perlu diperbarui.
+GANTI_TANPA_SKRIP = [
     (
-        "- `metrik.py`: pengukur metrik gaya.",
-        "- `metrik.py` tidak disertakan di skill Gemini, karena Gemini Chat tidak menjalankan"
-        " skill yang memuat skrip. Langkah 2 selalu berakhir pada **hitungan manual** atau"
-        " **tidak diukur**. Untuk angka yang sebenarnya, sarankan pengguna menjalankan"
-        " `metrik.py` dari repo di komputernya.",
+        "- `metrik_sosmed.py`: pengukur gaya.",
+        "- `metrik_sosmed.py` tidak disertakan di paket ini. Langkah 6 selalu berakhir"
+        " pada **tidak diukur**. Untuk angka yang sebenarnya, sarankan pengguna"
+        " menjalankan `metrik_sosmed.py` dari repo di komputernya.",
     ),
     (
-        "`id-ai-tells.md`, berkas `voice-*.md`, dan `metrik.py` sebagai padanan jalur"
-        " `references/` dan `scripts/` dalam skill.",
-        "`id-ai-tells.md` dan berkas `voice-*.md` sebagai padanan jalur `references/`"
-        " dalam skill.",
+        "berkas `voice-*.md`, dan `metrik_sosmed.py` sebagai padanan jalur `references/`"
+        " dan `scripts/` dalam skill.",
+        "dan berkas `voice-*.md` sebagai padanan jalur `references/` dalam skill.",
     ),
 ]
-NAMA_SKILL_GEMINI = "humanizer-indonesia"
 
 
 def baca(p):
     return p.read_text(encoding="utf-8")
+
+
+def tulis(p, teks):
+    p.write_text(teks, encoding="utf-8", newline="\n")
 
 
 def versi_skill():
@@ -88,29 +101,61 @@ def pisah_frontmatter(teks):
     return m.group(1), teks[m.end():].lstrip("\n")
 
 
-def skill_gemini():
-    """SKILL.md untuk Gemini: frontmatter repo + isi INSTRUKSI.md."""
-    frontmatter, _ = pisah_frontmatter(baca(SKILL))
-    if not re.search(r"^name: %s$" % NAMA_SKILL_GEMINI, frontmatter, re.M):
-        raise SystemExit("name di frontmatter SKILL.md bukan %s" % NAMA_SKILL_GEMINI)
+def kolom_frontmatter(frontmatter):
+    """Frontmatter skill ini sengaja datar: satu kunci satu baris, nilai boleh dikutip."""
+    kolom = {}
+    for baris in frontmatter.splitlines():
+        m = re.match(r"^([A-Za-z-]+):\s*(.*)$", baris)
+        if not m:
+            raise SystemExit("Baris frontmatter tidak dikenali: " + baris[:60])
+        nilai = m.group(2).strip()
+        if len(nilai) >= 2 and nilai[0] == nilai[-1] == '"':
+            nilai = nilai[1:-1]
+        kolom[m.group(1)] = nilai
+    return kolom
+
+
+def validasi_skill(folder):
+    """Periksa syarat unggah skill: satu SKILL.md, frontmatter sah, rujukan ada."""
+    daftar = list(folder.rglob("SKILL.md"))
+    if daftar != [folder / "SKILL.md"]:
+        raise SystemExit("Paket skill harus memuat tepat satu SKILL.md di akarnya")
+    teks = baca(folder / "SKILL.md")
+    frontmatter, isi = pisah_frontmatter(teks)
+    kolom = kolom_frontmatter(frontmatter)
+    asing = set(kolom) - KUNCI_BOLEH
+    if asing:
+        raise SystemExit("Kunci frontmatter tidak dikenal: " + ", ".join(sorted(asing)))
+    nama, deskripsi = kolom.get("name", ""), kolom.get("description", "")
+    if nama != NAMA or nama != folder.name:
+        raise SystemExit("name di frontmatter harus sama dengan nama folder: " + NAMA)
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", nama) or len(nama) > MAKS_NAMA:
+        raise SystemExit("name harus huruf kecil, angka, dan tanda hubung, paling banyak 64")
+    if not deskripsi or len(deskripsi) > MAKS_DESKRIPSI or "<" in deskripsi or ">" in deskripsi:
+        raise SystemExit("description kosong, lebih dari 1024 karakter, atau memuat < >")
+    if len(kolom.get("compatibility", "")) > MAKS_KOMPATIBILITAS:
+        raise SystemExit("compatibility lebih dari 500 karakter")
+    # Setiap berkas yang dirujuk SKILL.md dengan jalur references/ atau scripts/ harus ikut.
+    dirujuk = set(re.findall(r"`((?:references|scripts)/[\w.-]+)`", isi))
+    hilang = sorted(j for j in dirujuk if not (folder / j).exists())
+    if hilang:
+        raise SystemExit("SKILL.md merujuk berkas yang tidak ikut paket: " + ", ".join(hilang))
+    return len(deskripsi), teks.count("\n"), len(dirujuk)
+
+
+def instruksi_tanpa_skrip():
+    """INSTRUKSI.md untuk paket yang tidak memuat skrip dan menamai aturan lengkapnya
+    aturan-lengkap.md."""
     isi = baca(INSTRUKSI)
-    jumlah = isi.count("`SKILL.md`")
-    if jumlah == 0:
+    if isi.count("`SKILL.md`") == 0:
         raise SystemExit("INSTRUKSI.md tidak lagi merujuk `SKILL.md`; periksa skrip ini")
     isi = isi.replace("`SKILL.md`", "`%s`" % NAMA_ATURAN)
-    for lama, baru in GANTI_GEMINI:
+    for lama, baru in GANTI_TANPA_SKRIP:
         if isi.count(lama) != 1:
             raise SystemExit("Potongan INSTRUKSI.md tidak ditemukan: " + lama[:60])
         isi = isi.replace(lama, baru)
-    catatan = (
-        "> Paket skill Gemini, aturan versi %s. Berkas ini dibangkitkan oleh\n"
-        "> `portable/buat_paket.py` dari `portable/INSTRUKSI.md`. Aturan lengkap dan\n"
-        "> nomor versi ada di `%s`, yaitu salinan `SKILL.md` repo tanpa frontmatter.\n"
-        "> Jangan menyunting berkas ini langsung; sunting sumbernya lalu bangkitkan ulang.\n\n"
-        % (versi_skill(), NAMA_ATURAN)
-    )
     judul, _, sisa = isi.partition("\n")
-    return "---\n%s\n---\n\n%s\n\n%s%s" % (frontmatter, judul, catatan, sisa.lstrip("\n"))
+    return judul, sisa.lstrip("\n")
 
 
 def aturan_lengkap():
@@ -118,30 +163,80 @@ def aturan_lengkap():
     return isi
 
 
-def buat_chatgpt():
-    keluaran = DIST / "humanizer-indonesia-portable.zip"
+def buat_claude():
+    """Folder skill standar dan berkas .skill dengan folder itu di akar arsip."""
+    folder = DIST / "skill" / NAMA
+    if folder.parent.exists():
+        shutil.rmtree(folder.parent)
+    (folder / "references").mkdir(parents=True)
+    (folder / "scripts").mkdir()
+    shutil.copyfile(SKILL, folder / "SKILL.md")
+    for n in BERKAS_RUJUKAN:
+        shutil.copyfile(RUJUKAN / n, folder / "references" / n)
+    shutil.copyfile(METRIK, folder / "scripts" / METRIK.name)
+    shutil.copyfile(LISENSI, folder / "LICENSE")
+    info = validasi_skill(folder)
+    keluaran = DIST / ("%s.skill" % NAMA)
+    isi = sorted(p for p in folder.rglob("*") if p.is_file())
     with zipfile.ZipFile(keluaran, "w", zipfile.ZIP_DEFLATED) as z:
-        for sumber, nama in BERKAS_CHATGPT:
+        for p in isi:
+            z.write(p, p.relative_to(folder.parent).as_posix())
+    return keluaran, folder, [p.relative_to(folder.parent).as_posix() for p in isi], info
+
+
+def buat_satu_berkas():
+    """Instruksi dan semua rujukan dalam satu berkas, untuk AI tanpa sistem skill."""
+    judul, instruksi = instruksi_tanpa_skrip()
+    bagian = [(NAMA_ATURAN, aturan_lengkap())]
+    bagian += [(n, baca(RUJUKAN / n)) for n in BERKAS_RUJUKAN]
+    catatan = (
+        "> Paket satu berkas, aturan versi %s. Semua berkas yang disebut di instruksi ini\n"
+        "> disertakan di bawah, masing-masing diawali baris `===== BERKAS: nama =====`.\n"
+        "> Tidak ada berkas lain yang perlu diunggah. Berkas ini dibangkitkan oleh\n"
+        "> `portable/buat_paket.py`; sunting sumbernya, lalu bangkitkan ulang.\n" % versi_skill()
+    )
+    potong = [judul, "", catatan, instruksi.rstrip()]
+    for nama, isi in bagian:
+        potong += ["", "===== BERKAS: %s =====" % nama, "", isi.strip()]
+    keluaran = DIST / ("%s-satu-berkas.md" % NAMA)
+    tulis(keluaran, "\n".join(potong) + "\n")
+    return keluaran, [n for n, _ in bagian]
+
+
+def buat_chatgpt():
+    berkas = [(INSTRUKSI, "INSTRUKSI.md"), (SKILL, "SKILL.md")]
+    berkas += [(RUJUKAN / n, n) for n in BERKAS_RUJUKAN]
+    berkas += [(METRIK, "metrik_sosmed.py"), (LISENSI, "LICENSE")]
+    keluaran = DIST / ("%s-portable.zip" % NAMA)
+    with zipfile.ZipFile(keluaran, "w", zipfile.ZIP_DEFLATED) as z:
+        for sumber, nama in berkas:
             z.write(sumber, nama)
-    return keluaran, [n for _, n in BERKAS_CHATGPT]
+    return keluaran, [n for _, n in berkas]
 
 
 def buat_gemini():
-    folder = DIST / NAMA_SKILL_GEMINI
-    if folder.exists():
-        shutil.rmtree(folder)
+    """Skill aplikasi Gemini: SKILL.md = frontmatter repo + isi INSTRUKSI.md, semua datar."""
+    frontmatter, _ = pisah_frontmatter(baca(SKILL))
+    judul, instruksi = instruksi_tanpa_skrip()
+    catatan = (
+        "> Paket skill Gemini, aturan versi %s. Berkas ini dibangkitkan oleh\n"
+        "> `portable/buat_paket.py` dari `portable/INSTRUKSI.md`. Aturan lengkap dan\n"
+        "> nomor versi ada di `%s`, yaitu salinan `SKILL.md` repo tanpa frontmatter.\n"
+        "> Jangan menyunting berkas ini langsung; sunting sumbernya lalu bangkitkan ulang.\n\n"
+        % (versi_skill(), NAMA_ATURAN)
+    )
+    folder = DIST / "gemini" / NAMA
+    if folder.parent.exists():
+        shutil.rmtree(folder.parent)
     folder.mkdir(parents=True)
-    (folder / "SKILL.md").write_text(skill_gemini(), encoding="utf-8")
-    (folder / NAMA_ATURAN).write_text(aturan_lengkap(), encoding="utf-8")
-    for sumber, nama in [
-        (TELLS, "id-ai-tells.md"),
-        (VOICE, "voice-prib-id.md"),
-        # Berkas tanpa ekstensi belum tentu diterima pengunggah skill Gemini.
-        (LISENSI, "LICENSE.txt"),
-    ]:
-        shutil.copyfile(sumber, folder / nama)
+    tulis(folder / "SKILL.md", "---\n%s\n---\n\n%s\n\n%s%s" % (frontmatter, judul, catatan, instruksi))
+    tulis(folder / NAMA_ATURAN, aturan_lengkap())
+    for n in BERKAS_RUJUKAN:
+        shutil.copyfile(RUJUKAN / n, folder / n)
+    # Berkas tanpa ekstensi belum tentu diterima pengunggah skill Gemini.
+    shutil.copyfile(LISENSI, folder / "LICENSE.txt")
     nama_berkas = sorted(p.name for p in folder.iterdir())
-    keluaran = DIST / "humanizer-indonesia-gemini-skill.zip"
+    keluaran = DIST / ("%s-gemini-skill.zip" % NAMA)
     with zipfile.ZipFile(keluaran, "w", zipfile.ZIP_DEFLATED) as z:
         # SKILL.md langsung di akar ZIP, sesuai syarat unggah skill Gemini.
         for nama in nama_berkas:
@@ -149,23 +244,34 @@ def buat_gemini():
     return keluaran, folder, nama_berkas
 
 
+def nisbi(p):
+    return p.relative_to(AKAR).as_posix()
+
+
 def main():
-    sumber = [SKILL, INSTRUKSI, TELLS, VOICE, METRIK, LISENSI]
+    sumber = [SKILL, INSTRUKSI, METRIK, LISENSI] + [RUJUKAN / n for n in BERKAS_RUJUKAN]
     hilang = [str(p) for p in sumber if not p.exists()]
     if hilang:
         raise SystemExit("Berkas tidak ditemukan: " + ", ".join(hilang))
     DIST.mkdir(exist_ok=True)
+    lama = DIST / NAMA  # letak folder Gemini sebelum ada paket Claude
+    if lama.is_dir():
+        shutil.rmtree(lama)
 
     print("Aturan skill versi %s" % versi_skill())
+    arsip, folder, isi, (n_desk, n_baris, n_rujuk) = buat_claude()
+    print("\n1. Claude dan agen berformat Agent Skills: %s" % nisbi(arsip))
+    print("   folder: %s" % nisbi(folder))
+    print("   %d berkas; description %d karakter, SKILL.md %d baris, %d rujukan ada semua"
+          % (len(isi), n_desk, n_baris, n_rujuk))
+    satu, bagian = buat_satu_berkas()
+    print("\n2. AI apa pun, satu berkas: %s" % nisbi(satu))
+    print("   instruksi + %d berkas, %d KB" % (len(bagian), satu.stat().st_size // 1024))
     zip_gpt, isi_gpt = buat_chatgpt()
-    print("\nChatGPT: %s" % zip_gpt)
-    for nama in isi_gpt:
-        print("  " + nama)
+    print("\n3. ChatGPT dan Gem: %s (%d berkas)" % (nisbi(zip_gpt), len(isi_gpt)))
     zip_gem, folder_gem, isi_gem = buat_gemini()
-    print("\nGemini: %s" % zip_gem)
-    print("  (folder yang sama untuk unggah folder: %s)" % folder_gem)
-    for nama in isi_gem:
-        print("  " + nama)
+    print("\n4. Skill aplikasi Gemini: %s (%d berkas)" % (nisbi(zip_gem), len(isi_gem)))
+    print("   folder: %s" % nisbi(folder_gem))
 
 
 if __name__ == "__main__":

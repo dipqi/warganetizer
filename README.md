@@ -1,209 +1,229 @@
-# Humanizer Indonesia
+# Warganetizer Indonesia
 
-Skill Claude untuk menyunting teks bahasa Indonesia agar tidak terbaca kaku, tidak terasa
-seperti keluaran model atau terjemahan, dan kembali ke gaya penulisnya. Skill ini juga
-bisa dipakai untuk mengaudit berkas yang sudah disunting model lain, misalnya hasil
-suntingan Gemini atau ChatGPT.
+Skill untuk menulis ulang teks apa pun menjadi bahasa warganet Indonesia yang sebenarnya:
+balasan Threads, balasan X, komentar grup Facebook, atau komentar TikTok. Isi dan faktanya
+tidak berubah; yang berubah cara bicaranya.
 
-Versi saat ini: **1.7.3** (23 Desember 2026). Riwayat perubahan ada di bagian atas
-[`SKILL.md`](SKILL.md).
+```
+Sumber   : Mulai 1 Februari, tarif parkir motor di stasiun naik dari Rp2.000 menjadi
+           Rp5.000 per hari. Pembayaran hanya dapat dilakukan secara nontunai.
+Sikap    : kesal (disebut pengguna; tanpa itu hasilnya netral)
 
-## Penting: ini bukan alat untuk lolos detektor AI
+Threads  : Parkir motor di stasiun mulai 1 Feb jadi 5rb sehari, tadinya 2rb. Bayarnya
+           cuma bisa nontunai pula 😭
 
-Skill ini **tidak** dibuat untuk menyiasati detektor AI seperti GPTZero, dan **tidak
-menjanjikan hasil apa pun** di sana. Pengukuran yang tercatat di `SKILL.md` memperlihatkan
-skor yang tidak stabil. Pada uji 23 Desember 2026, satu naskah yang disunting dengan aturan
-dan register yang sama mendapat skor human 68 persen di Gemini dan 92 persen di ChatGPT, dan
-skor teks yang tidak diubah pun bergeser ketika model detektornya berganti. Suntingan dengan
-skor terbaik justru yang isinya paling banyak bergeser dari naskah asli. Karena itu, jangan
-memakai skor detektor sebagai ukuran mutu suntingan.
+X        : parkir motor di stasiun mulai 1 feb jadi 5rb per hari, dari 2rb. mana bayarnya
+           cuma bisa nontunai
 
-Tujuan skill ini adalah membuat teks **lebih luwes dan enak dibaca**: membuang
-nominalisasi yang menumpuk, konektor yang berlebihan, ritme kalimat yang seragam, kalke
-dari bahasa Inggris, dan pola khas keluaran model lainnya. Hasilnya adalah **draf untuk
-disunting manusia**, bukan teks jadi. Membaca ulang dan menyunting dengan tangan tetap
-menjadi tugas penulis.
+Facebook : Per 1 Februari parkir motor di stasiun jadi 5rb sehari, sebelumnya 2rb.
+           Bayarnya juga cuma bisa nontunai 😂
 
-Gunakan dengan jujur. Bila institusi, jurnal, atau dosen Anda mewajibkan pengungkapan
-pemakaian AI, ungkapkan.
+TikTok   : parkir motor stasiun jd 5rb sehari mulai 1 feb😭
+           tadinya 2rb, trs bayarnya cuma bisa nontunai
+```
 
-## Tentang berkas rujukan suara
+## Dua mode
 
-Berkas [`references/voice-prib-id.md`](references/voice-prib-id.md) adalah **preset
-suara milik penulis repo ini** (Pribadi Mumpuni Adhi, disingkat PRIB), disusun dari
-korpus tulisannya sendiri tahun 2008 sampai 2025. Ambang pada `scripts/metrik.py` juga
-dikalibrasi terhadap korpus yang sama.
+| Mode | Isi |
+|---|---|
+| **disaring** (bawaan) | Tanpa umpatan dan kata kasar, termasuk *jir* dan *anjir*. Tetap boleh kesal, kaget, dan menyindir |
+| **lepas** | Umpatan umum boleh, sesuai frekuensi yang teramati: paling banyak satu per post, dan kebanyakan post tetap tanpa umpatan |
 
-Berkas ini disertakan sebagai contoh lengkap seperti apa preset suara yang baik. **Anda
-bebas memakai preset sendiri**, dan sebaiknya memang begitu jika Anda ingin hasil
-suntingan mengikuti gaya Anda. Skill mengenali berkas preset apa pun bernama
-`references/voice-*.md`, dan kerangka kosongnya tersedia di
-[`references/voice-template-id.md`](references/voice-template-id.md). Lihat bagian
-[Memakai preset suara sendiri](#memakai-preset-suara-sendiri).
+Di kedua mode tidak ada hinaan atas suku, agama, ras, golongan, disabilitas, gender, atau
+orientasi, dan tidak ada makian yang diarahkan ke orang. Rinciannya di
+[`references/saringan.md`](references/saringan.md).
 
-Bila tidak ada preset yang cocok, skill ini akan memakai suara netral yang wajar untuk
-registernya dan menyatakan terus terang bahwa kalibrasi suara tidak dilakukan.
+## Penting: ini bukan alat pendengung
+
+Skill ini membantu satu orang menulis dengan suaranya sendiri. Ia tidak dipakai untuk
+membuat banyak komentar seolah-olah dari orang yang berbeda, ulasan atau testimoni palsu,
+atau teks yang menirukan orang tertentu. Ia juga tidak dibuat untuk lolos detektor AI atau
+saringan platform, dan tidak menjanjikannya.
+
+## Dari mana angkanya
+
+Semua preset dan ambang berasal dari amatan langsung lewat peramban pada 24 Desember 2026:
+
+| Platform | Yang dibaca | Jumlah |
+|---|---|---|
+| X | balasan di 26 utas ramai dan 13 pencarian | sekitar 3.200 post |
+| Threads | balasan di 31 utas dan halaman | sekitar 2.560 butir |
+| Facebook Groups | lima grup publik | 1.168 komentar dan 745 balasan |
+| TikTok | komentar di sembilan video dari beranda | 567 komentar |
+
+Yang disimpan di repo hanya angka agregat, daftar penanda, dan contoh yang disusun sendiri
+mengikuti pola. Tidak ada nama akun, tautan, atau salinan post orang. Cara ambil sampel,
+tabel angka, dan keterbatasannya ada di folder [`riset/`](riset/).
+
+Tiga temuan yang paling mengubah cara skill ini menulis:
+
+1. **Huruf kecil semua bukan ciri umum.** Dua pertiga balasan Threads dan lebih dari
+   separuh balasan X diawali huruf kapital, karena papan ketik ponsel mengkapitalkan
+   otomatis. Yang dominan huruf kecil hanya komentar TikTok dan balasan atas komentar di
+   Facebook.
+2. **Bentuk lengkap masih menang.** *udah*, *tapi*, *jadi*, *kalo*, dan *orang* lebih
+   sering daripada *udh*, *tp*, *jd*, *klo*, dan *org* di semua platform. Satu-satunya
+   singkatan yang mengalahkan bentuk lengkapnya adalah *yg*.
+3. **Tiap platform punya emoji dan sapaannya sendiri.** 😭 dan *kak* di Threads, 😭 dan
+   *lu* di X, 😂 🗿 dan *bang* di Facebook.
 
 ## Isi repo
 
-| Berkas | Isi |
+| Jalur | Isi |
 |---|---|
-| `SKILL.md` | Instruksi utama skill: alur kerja delapan langkah, kaidah, contoh |
-| `references/id-ai-tells.md` | Katalog pola khas tulisan AI dalam bahasa Indonesia, positif palsu, dan register yang dikecualikan |
-| `references/voice-prib-id.md` | Preset suara penulis (contoh, silakan diganti) |
-| `references/voice-template-id.md` | Kerangka kosong untuk menyusun preset suara sendiri |
-| `scripts/metrik.py` | Pengukur metrik gaya teks Indonesia, tanpa dependensi di luar pustaka standar Python |
-| `portable/` | Versi portabel untuk ChatGPT dan Gemini: instruksi ringkas, panduan pemasangan, skrip paket |
+| `SKILL.md` | Aturan dan alur kerja delapan langkah |
+| `references/voice-*.md` | Preset suara per platform dan kerangka preset pribadi |
+| `references/kamus-gaul.md` | Leksikon dengan hitungan per platform |
+| `references/id-sosmed-tells.md` | Katalog pola teks yang pura-pura warganet, plus daftar yang bukan tanda mesin |
+| `references/saringan.md` | Dua mode dan daftar terlarang |
+| `scripts/metrik_sosmed.py` | Pengukur gaya, hanya pustaka standar Python |
+| `riset/` | Catatan amatan per platform |
+| `portable/` | Versi portabel untuk ChatGPT dan Gemini |
 
 ## Pemasangan
 
-**Claude.ai (web, desktop, mobile).** Unduh repo ini sebagai ZIP (tombol *Code* lalu
-*Download ZIP*), pastikan folder `humanizer-indonesia` berada di akar arsip, lalu unggah
-lewat pengaturan Skills di Claude. Panduan resminya ada di
-[support.claude.com](https://support.claude.com).
+Skill ini dibuat untuk Claude lebih dulu, lalu dikemas ulang untuk agen dan chatbot lain.
 
-**Claude Code.** Salin folder ini ke direktori skill pribadi Anda:
+**Cara tercepat:** unduh paket yang sudah jadi dari
+[halaman rilis](https://github.com/dipqi/warganetizer-indonesia/releases/latest), lalu ikuti
+bagian untuk AI yang kamu pakai di bawah.
 
-```bash
-git clone https://github.com/adhiprib/humanizer-indonesia.git ~/.claude/skills/humanizer-indonesia
-```
-
-**Google Antigravity.** Antigravity membaca skill dengan format `SKILL.md` yang sama,
-sehingga folder ini dapat dipasang tanpa perubahan. Ada dua cakupan pemasangan:
-
-- **Global**, berlaku untuk semua proyek: `~/.gemini/config/skills/humanizer-indonesia/`.
-  Di Windows, lokasinya `%USERPROFILE%\.gemini\config\skills\humanizer-indonesia\`.
-  Versi Antigravity yang lebih lama memakai `~/.gemini/antigravity/skills/`.
-- **Per proyek**, hanya untuk satu ruang kerja: `<akar-proyek>/.agents/skills/humanizer-indonesia/`.
-
-macOS atau Linux:
+Untuk membangun sendiri, semua paket dibangkitkan dari sumber yang sama dengan satu
+perintah dari akar repo:
 
 ```bash
-git clone https://github.com/adhiprib/humanizer-indonesia.git ~/.gemini/config/skills/humanizer-indonesia
+python portable/buat_paket.py
 ```
 
-Windows (PowerShell):
+Hasilnya ada di `portable/dist/`:
+
+| Dipakai di | Paket | Skrip metrik |
+|---|---|---|
+| **Claude** (web, desktop, HP) | `warganetizer-indonesia.skill` | Jalan bila eksekusi kode aktif |
+| **Claude Code** dan Claude Agent SDK | folder `skill/warganetizer-indonesia/` | Jalan |
+| Agen lain berformat Agent Skills | folder `skill/warganetizer-indonesia/` | Bergantung agennya |
+| ChatGPT (Project, Custom GPT) dan Gem | `warganetizer-indonesia-portable.zip` | Jalan bila alat Python tersedia |
+| Aplikasi Gemini (skill) | `warganetizer-indonesia-gemini-skill.zip` | Tidak disertakan |
+| AI lain apa pun | `warganetizer-indonesia-satu-berkas.md` | Tidak disertakan |
+
+### Claude (utama)
+
+**Claude di web, desktop, dan HP.** Unggah `warganetizer-indonesia.skill` lewat pengaturan
+Skills. Berkas itu arsip ZIP dengan folder `warganetizer-indonesia/` di akarnya; bila
+pengunggah menolak ekstensi `.skill`, ganti namanya menjadi `.zip` tanpa mengubah isinya.
+
+**Claude Code.** Repo ini sendiri sudah berbentuk folder skill, jadi cukup di-clone ke
+direktori skill pribadi:
+
+```bash
+git clone https://github.com/dipqi/warganetizer-indonesia.git ~/.claude/skills/warganetizer-indonesia
+```
+
+Di Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/adhiprib/humanizer-indonesia.git "$env:USERPROFILE\.gemini\config\skills\humanizer-indonesia"
+git clone https://github.com/dipqi/warganetizer-indonesia.git "$env:USERPROFILE\.claude\skills\warganetizer-indonesia"
 ```
 
-Untuk memperbarui ke versi terbaru, jalankan `git pull` di dalam folder tersebut. Bila
-skill yang sama pernah dipasang di lebih dari satu lokasi, hapus salinan lama supaya agen
-tidak memuat dua versi berbeda.
+Untuk memperbarui, jalankan `git pull` di folder itu. Supaya hanya berlaku di satu
+proyek, clone ke `.claude/skills/warganetizer-indonesia` di dalam proyek tersebut. Bila
+ingin folder yang lebih ramping, salin `portable/dist/skill/warganetizer-indonesia/`
+hasil `buat_paket.py`, atau ekstrak berkas `.skill` dari halaman rilis.
 
-Agen Antigravity memilih skill berdasarkan kolom `description`, sehingga permintaan seperti
-"rapikan bahasa paragraf ini" sudah cukup untuk memicunya. Bila ingin memastikan, sebut
-namanya secara eksplisit, misalnya "pakai skill humanizer-indonesia untuk abstrak ini".
-Perintah `/humanizer-id` adalah fitur Claude Code dan belum tentu tersedia di Antigravity.
-Skrip `scripts/metrik.py` dijalankan agen lewat terminal, jadi Python 3 perlu terpasang di
-komputer Anda.
+Folder skill hasil `buat_paket.py` hanya memuat yang dibaca saat bekerja: `SKILL.md`,
+`references/`, `scripts/`, dan `LICENSE`. Catatan riset dan folder `portable/` tidak ikut.
 
-Panduan resmi Google tentang skill Antigravity ada di
-[codelabs.developers.google.com](https://codelabs.developers.google.com/getting-started-with-antigravity-skills).
+Status uji per 24 Desember 2026: folder skill dijalankan dua kali oleh agen Claude yang
+hanya diberi folder itu (balasan Threads mode disaring dan balasan X mode lepas). Keduanya
+membaca rujukan yang benar, menjalankan skrip, dan mempertahankan semua fakta. Unggah
+`.skill` ke Claude web, desktop, dan HP belum diuji.
 
-**ChatGPT dan Gemini (web dan aplikasi HP).** Versi portabel dapat dipakai lewat
-Project ChatGPT, Custom GPT jika editornya tersedia di akun, atau Gem dan skill di Gemini. Sejak
-17 November 2026, Gem pada akun Google pribadi diganti skill, sedangkan akun Workspace
-menyusul pada 2027. Karena itu kedua jalur Gemini tetap tersedia, dan paketnya dibuat
-oleh `portable/buat_paket.py`. Skill mandiri di ChatGPT hanya tersedia di aplikasi
-desktop dan Codex, sedangkan di web dan HP skill perlu dikemas sebagai plugin. Panduan dan
-instruksi ringkasnya ada di [`portable/README.md`](portable/README.md). Metrik hanya
-dilaporkan jika benar-benar dihitung. Jika skrip tidak dapat dijalankan, metrik ditulis
-*tidak diukur*.
+### Agen lain yang membaca format Agent Skills
 
-Video tutorial pemasangan, dari mengunduh ZIP di halaman rilis sampai uji pertama:
+Folder yang sama bisa dipakai tanpa perubahan oleh agen yang membaca `SKILL.md`. Lokasi
+yang tertulis di dokumentasi resmi masing-masing per 24 Desember 2026:
 
-- [Tutorial Penggunaan Humanizer Indonesia di ChatGPT](https://youtu.be/1m0B6j2egko)
-- [Tutorial Pemasangan Humanizer Indonesia di Gemini melalui Skill](https://youtu.be/8lhmU4xAt1g) (versi 1.7.2)
-- [Tutorial Penggunaan Humanizer Indonesia di Gemini melalui Gem](https://youtu.be/5NclZSGfZfk) (untuk akun yang Gem-nya belum dipindahkan ke skill)
+| Agen | Lokasi pribadi | Lokasi per proyek |
+|---|---|---|
+| Gemini CLI | `~/.gemini/skills/` atau `~/.agents/skills/` | `.gemini/skills/` atau `.agents/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` atau `~/.agents/skills/` | `.github/skills/`, `.claude/skills/`, atau `.agents/skills/` |
+
+Untuk agen lain (Codex, Cursor, Antigravity, dan sebagainya), salin folder itu ke
+direktori skill yang disebut dokumentasinya. Lokasi untuk agen-agen itu belum diperiksa,
+dan skill ini belum diuji jalan di agen selain Claude.
+
+### ChatGPT dan Gemini
+
+Lihat [`portable/README.md`](portable/README.md). Kedua paket itu belum diuji pasang.
+
+### AI lain apa pun
+
+`warganetizer-indonesia-satu-berkas.md` memuat instruksi dan semua rujukan dalam satu
+berkas Markdown (sekitar 65 KB). Pakai salah satu cara:
+
+- **Chatbot** (DeepSeek, Grok, Copilot, Meta AI, Qwen, dan lainnya): lampirkan berkas itu
+  ke percakapan, lalu tulis "ikuti berkas ini" diikuti teks dan platformnya.
+- **API atau model lokal:** jadikan isi berkas itu prompt sistem.
+
+Di jalur ini skrip metrik tidak ikut, jadi langkah mengukur ditulis *tidak diukur*.
+Model yang lebih kecil cenderung lebih sering jatuh ke kegaulan berlebihan; untuk angka
+yang sebenarnya, jalankan `scripts/metrik_sosmed.py` di komputer.
 
 ## Cara memakai
 
-Panggil dengan `/humanizer-id`, atau cukup minta dalam bahasa biasa, misalnya
-"rapikan bahasa abstrak ini", "biar tidak kaku", "kalimatnya masih terasa terjemahan",
-atau "audit hasil suntingan Gemini ini".
+Minta dalam bahasa biasa dan sebut platformnya:
 
-Skill ini cocok untuk paper, abstrak, prosiding, proposal, buku ajar, modul, diktat,
-laporan, dan surel berbahasa Indonesia. Skill ini **tidak** dipakai untuk teks berbahasa
-Inggris, dokumen hukum (paten, kontrak, peraturan), kutipan langsung, atau instrumen
-penelitian tervalidasi.
+- "jadiin balasan Threads"
+- "bikin versi X, mode lepas"
+- "ini buat komentar di grup FB, balas komentar orang"
+- "cek draf ini, masih kayak AI ga"
 
-### Menjalankan pengukur metrik secara langsung
+Tanpa keterangan mode, hasilnya mode disaring.
+
+### Menjalankan pengukur secara langsung
 
 ```bash
-python3 scripts/metrik.py berkas.md --preset akademik
-cat teks.txt | python3 scripts/metrik.py -
+python scripts/metrik_sosmed.py draf.txt --platform threads --mode disaring
 ```
 
-Preset yang tersedia: `akademik`, `ajar`, `semiformal`.
+Pilihan `--platform`: `threads`, `x`, `fbgroup`, `tiktok`. Pilihan `--mode`: `disaring`,
+`lepas`. Satu butir satu paragraf, dipisah baris kosong. Lulus semua baris tidak
+membuktikan teksnya terdengar asli; skrip ini menangkap kegagalan yang bisa dihitung.
 
-## Memakai preset suara sendiri
+## Memakai suara sendiri
 
-Ada tiga cara, dari yang paling ringan.
+Preset platform menggambarkan rata-rata warganet. Untuk suara pribadi, salin
+[`references/voice-template-sosmed.md`](references/voice-template-sosmed.md), isi dari 50
+sampai 100 post Anda sendiri, dan simpan sebagai `references/voice-namaanda-platform.md`.
+Preset pribadi menang atas preset platform.
 
-**1. Lampirkan contoh tulisan di percakapan.** Tanpa mengubah berkas apa pun, sertakan
-satu atau dua tulisan Anda bersama teks yang akan disunting, misalnya "sunting teks ini,
-register akademik, sesuaikan dengan gaya tulisan saya di lampiran". Skill membaca contoh
-itu pada Langkah 4. Kalibrasi ini perlu diulang di setiap percakapan.
+## Batasan
 
-**2. Susun preset suara sendiri.** Preset menyimpan kalibrasi itu secara permanen.
-
-1. Kumpulkan beberapa tulisan Anda sendiri, idealnya yang disusun **tanpa bantuan AI**.
-   Semakin beragam registernya, semakin baik. Tulisan sebelum 2023 lebih aman sebagai
-   patokan.
-2. Beri Claude, ChatGPT, atau Gemini tulisan-tulisan itu beserta
-   [`voice-template-id.md`](references/voice-template-id.md) dan
-   [`voice-prib-id.md`](references/voice-prib-id.md), lalu pakai prompt berikut:
-
-```text
-Saya melampirkan beberapa tulisan saya sendiri yang saya susun tanpa bantuan AI,
-masing-masing dengan tahun dan registernya (akademik, ajar, atau semiformal).
-Susun preset suara saya untuk skill humanizer-indonesia dengan mengikuti kerangka
-voice-template-id.md dan contoh voice-prib-id.md. Isi setiap bagian hanya dari
-tulisan yang saya lampirkan, kutip kalimat aslinya sebagai contoh, dan jangan
-mengarang kebiasaan yang tidak ada di tulisan itu. Jika metrik.py dapat dijalankan,
-ukur setiap tulisan dengan preset yang sesuai registernya lalu isi bagian 1 dengan
-angkanya; jika tidak dapat, tulis "tidak diukur". Beri nama berkasnya
-voice-[nama saya]-id.md dan serahkan sebagai satu berkas Markdown.
-```
-
-3. Periksa hasilnya. Hapus penanda suara yang tidak Anda kenali sebagai kebiasaan sendiri,
-   dan pastikan tidak ada lagi isian bertanda kurung siku. Skill menganggap berkas yang
-   masih memuat isian seperti [NAMA] sebagai kerangka dan tidak memakainya.
-
-**3. Pasang preset di platform Anda.**
-
-| Platform | Cara memasang |
-|---|---|
-| Claude Code atau Claude (skill) | Simpan berkas di folder `references/` skill, misalnya `references/voice-namaanda-id.md`, lalu unggah ulang skill jika Anda memakai Claude. `SKILL.md` tidak perlu diubah. |
-| Project ChatGPT, Custom GPT, atau Gem | Unggah berkas preset bersama berkas lain. `voice-prib-id.md` boleh tidak diunggah. |
-| Skill Gemini | Tambahkan berkas preset ke ZIP `humanizer-indonesia-gemini-skill.zip` sebelum diunggah, atau tambahkan lewat **Add files** saat membuat skill secara manual. |
-
-Jika Anda memasang lebih dari satu preset milik sendiri, skill akan menanyakan mana yang
-dipakai. Sebut nama presetnya dalam permintaan untuk melewati pertanyaan itu.
-
-Ambang di `scripts/metrik.py` dikalibrasi terhadap tulisan penulis repo ini. Jika tulisan
-Anda sendiri berstatus PERIKSA pada beberapa baris, sesuaikan `PRESET` di skrip dengan
-rentang metrik tulisan Anda. Prinsipnya, tulisan Anda sendiri harus lulus.
+- **Bahasa gaul cepat basi.** Angka bertanggal 24 Desember 2026, dan post X yang terbaca
+  bertanggal Oktober 2026. Ulangi riset setelah sekitar enam bulan.
+- **Korpusnya condong.** Percakapan publik, anak muda, topik ramai. Grup tertutup, grup
+  ibu-ibu, grup jual beli, dan komunitas daerah belum terwakili. Semua grup Facebook yang
+  terbaca condong ke laki-laki muda dan humor.
+- **Preset TikTok tipis.** 567 komentar dari beranda tanpa login, tanpa hitungan per kata.
+- **Daftar slang "dugaan basi" belum ditinjau penutur asli.** Dasarnya hanya tidak
+  tercatat di korpus.
 
 ## Asal-usul
 
-Skill ini dikembangkan dari skill **humanizer** karya blader,
-[github.com/blader/humanizer](https://github.com/blader/humanizer) (lisensi MIT), yang
-menyunting teks bahasa Inggris berdasarkan panduan *Signs of AI writing* dari Wikipedia.
-Terima kasih kepada pembuatnya.
+Turunan dari [humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) versi
+1.7.3 karya Pribadi Mumpuni Adhi, berlisensi MIT. Yang diwarisi: kerangka delapan langkah,
+gagasan preset suara dengan tingkat keyakinan, katalog yang punya bagian positif palsu,
+cara mengkalibrasi ambang dari korpus, dan susunan paket portabel. Yang ditulis baru:
+seluruh isi rujukan, preset, kamus, dan pengukurnya.
 
-Yang diwarisi dari skill tersebut adalah kerangka kerjanya, yaitu putaran draf, audit,
-lalu revisi akhir. Katalog polanya disusun ulang sepenuhnya untuk bahasa Indonesia,
-karena pola khas tulisan AI dalam bahasa Indonesia berbeda jauh dari pola dalam bahasa
-Inggris. Preset suara, pengukur metrik, dan langkah-langkah kalke, personifikasi, serta
-audit berkas suntingan model lain merupakan tambahan baru.
-
-Untuk menyunting teks berbahasa Inggris, pakai skill aslinya.
+Arah kedua skill berlawanan. Humanizer mengembalikan teks ke register baku penulisnya dan
+menghitung bentuk tidak baku sebagai hal yang perlu diperiksa. Warganetizer membawa teks ke
+bahasa obrolan dan menghitung bentuk baku sebagai hal yang perlu diperiksa. Untuk tulisan
+akademik, bahan ajar, dan esai, pakai humanizer.
 
 ## Lisensi
 
-[MIT](LICENSE). Anda bebas memakai, menyalin, mengubah, dan menyebarkan skill ini,
-termasuk mengganti preset suaranya, selama pemberitahuan hak cipta dan lisensi tetap
-disertakan.
+[MIT](LICENSE). Bebas dipakai, diubah, dan disebarkan, termasuk untuk keperluan komersial,
+selama pemberitahuan hak cipta dan teks lisensi ikut disertakan. Berkas `LICENSE` memuat
+dua baris hak cipta: humanizer-indonesia (Pribadi Mumpuni Adhi) sebagai karya asal, dan
+warganetizer-indonesia.
