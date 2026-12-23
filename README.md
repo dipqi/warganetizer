@@ -224,5 +224,6 @@ akademik, bahan ajar, dan esai, pakai humanizer.
 ## Lisensi
 
 [MIT](LICENSE). Bebas dipakai, diubah, dan disebarkan, termasuk untuk keperluan komersial,
-selama berkas `LICENSE` ikut disertakan. Baris hak cipta di dalamnya milik
-humanizer-indonesia sebagai karya asal, dan lisensi MIT mewajibkannya tetap ada.
+selama berkas `LICENSE` ikut disertakan. Berkas itu memuat dua baris hak cipta: Pribadi
+Mumpuni Adhi untuk humanizer-indonesia sebagai karya asal, dan dipqi untuk
+warganetizer-indonesia.
