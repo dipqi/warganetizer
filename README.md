@@ -46,10 +46,17 @@ Semua preset dan ambang berasal dari amatan langsung lewat peramban pada 24 Dese
 
 | Platform | Yang dibaca | Jumlah |
 |---|---|---|
-| X | balasan di 26 utas ramai dan 13 pencarian | sekitar 3.200 post |
-| Threads | balasan di 31 utas dan halaman | sekitar 2.560 butir |
-| Facebook Groups | lima grup publik | 1.168 komentar dan 745 balasan |
-| TikTok | komentar di sembilan video dari beranda | 567 komentar |
+| X | balasan di 26 utas ramai dan 13 pencarian, lalu pencarian bertanggal 2026 | sekitar 3.200 post, ditambah 679 post bertanggal |
+| Threads | balasan di 56 utas dan halaman, 12 klaster topik | sekitar 4.610 butir |
+| Facebook Groups | 25 grup publik | 3.847 komentar dan 1.871 balasan |
+| TikTok | komentar dan balasan di 36 video dari beranda tanpa login | 3.192 butir |
+
+Risetnya dua putaran. Putaran kedua (versi 0.2.0) membaca korpus yang sama sekali baru:
+grup Facebook lain yang ditemukan lewat deret "Related groups", video TikTok lain, utas
+Threads di topik lain, dan post X yang tanggalnya diperiksa satu per satu. Angka bentuk
+(panjang, huruf awal, titik, emoji) terulang dengan selisih beberapa poin saja, dan itu
+dasar keyakinan presetnya. Yang tidak terulang dikoreksi, misalnya dugaan bahwa komentar
+TikTok paling banyak singkatan.
 
 Yang disimpan di repo hanya angka agregat, daftar penanda, dan contoh yang disusun sendiri
 mengikuti pola. Tidak ada nama akun, tautan, atau salinan post orang. Cara ambil sampel,
@@ -198,6 +205,62 @@ Minta dalam bahasa biasa dan sebut platformnya:
 
 Tanpa keterangan mode, hasilnya mode disaring.
 
+### Memakai mode lepas (tanpa saringan)
+
+Mode lepas tidak pernah aktif sendiri. Sebut di permintaan:
+
+- "bikin versi X, mode lepas"
+- "jadiin komentar grup FB, ga usah disaring, sikapnya kesal"
+- "versi tanpa saringan dong"
+- `/warganetizer` lalu "mode lepas, buat balasan Threads"
+
+Kata yang dikenali: *mode lepas*, *tanpa saringan*, *ga usah disaring*, *unfiltered*,
+*boleh kasar*. Minta "lebih gaul" atau "lebih santai" tidak mengaktifkannya; itu soal
+register dan tetap dikerjakan di mode disaring. Pilihan mode berlaku untuk permintaan itu
+dan revisinya, tidak terbawa ke teks berikutnya.
+
+Yang berubah:
+
+| | Disaring | Lepas |
+|---|---|---|
+| *jir*, *njir*, *anjir*, *bjir*, *anjay* | tidak | boleh |
+| *anjing/ajg*, *tolol*, *goblok*, *bangsat*, dan sejenisnya | tidak | boleh, paling banyak satu per post |
+| Hinaan SARA, disabilitas, gender, orientasi; makian ke orang tertentu; ancaman | tidak | tetap tidak |
+
+Contoh dengan teks sumber di atas, platform X, sikap kesal:
+
+```
+disaring : parkir motor di stasiun mulai 1 feb jadi 5rb per hari, dari 2rb. mana bayarnya
+           cuma bisa nontunai
+
+lepas    : anjir parkir motor di stasiun mulai 1 feb jadi 5rb per hari, dari 2rb. mana
+           bayarnya cuma bisa nontunai
+```
+
+Tiga hal yang perlu diketahui sebelum memakainya:
+
+1. **Lepas artinya boleh, bukan wajib.** Di korpus kebanyakan post tidak mengumpat: 8
+   persen post X dan 2,5 persen balasan Threads memuat umpatan. Jadi hasil mode lepas
+   sering sama persis dengan mode disaring. Kalau memang mau ada umpatan, sebut sikapnya
+   (*kesal*, *meledek*), karena teks sumber yang netral ditulis netral.
+2. **Satu umpatan per post, di awal atau di akhir.** Teks yang mengumpat di tiap kalimat
+   tidak terbaca sebagai warganet, melainkan sebagai orang yang berusaha terdengar kasar.
+3. **Platform menentukan seberapa keras.** X paling keras: 4,9 sampai 8,0 umpatan per
+   1.000 kata, dan umpatan keras di sana lebih banyak daripada keluarga *jir*. Facebook
+   dan TikTok 6,3 sampai 6,5, kebanyakan keluarga *jir*. Threads 1,3 sampai 2,2, jadi mode
+   lepas di Threads hampir tidak berbeda dari mode disaring.
+
+Kalau teks sumbernya sendiri sudah kasar: mode lepas mempertahankan kata itu tanpa
+menambah, mode disaring membuang katanya dan mempertahankan emosinya. Mode lepas tidak
+menulis ejaan pengelak saringan platform (*njink*, sensor bintang).
+
+Pengukur juga punya mode ini. Di mode disaring satu umpatan saja sudah membuat barisnya
+PERIKSA; di mode lepas jumlahnya dibandingkan dengan plafon platform:
+
+```bash
+python scripts/metrik_sosmed.py draf.txt --platform x --mode lepas
+```
+
 ### Menjalankan pengukur secara langsung
 
 ```bash
@@ -220,9 +283,14 @@ Preset pribadi menang atas preset platform.
 - **Bahasa gaul cepat basi.** Angka bertanggal 24 Desember 2026, dan post X yang terbaca
   bertanggal Oktober 2026. Ulangi riset setelah sekitar enam bulan.
 - **Korpusnya condong.** Percakapan publik, anak muda, topik ramai. Grup tertutup, grup
-  ibu-ibu, grup jual beli, dan komunitas daerah belum terwakili. Semua grup Facebook yang
-  terbaca condong ke laki-laki muda dan humor.
-- **Preset TikTok tipis.** 567 komentar dari beranda tanpa login, tanpa hitungan per kata.
+  ibu-ibu, grup jual beli, dan komunitas daerah belum terwakili. Grup Facebook yang
+  terbaca masih condong ke laki-laki muda, walau putaran kedua menambah grup curhat,
+  pemrograman, dan hobi.
+- **TikTok dibaca tanpa login.** Beranda yang tidak dipersonalisasi memuat apa yang sedang
+  ramai di Indonesia, bukan selera satu akun. Komentar di video jualan dan siaran langsung
+  belum terwakili.
+- **X membatasi pencarian.** Balasan bertanggal 2026 hanya 679 post, dan post terbaru yang
+  bisa dibaca bertanggal pertengahan Oktober 2026.
 - **Daftar slang "dugaan basi" belum ditinjau penutur asli.** Dasarnya hanya tidak
   tercatat di korpus.
 

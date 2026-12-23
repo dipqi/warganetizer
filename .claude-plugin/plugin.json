@@ -1,6 +1,6 @@
 {
   "name": "warganetizer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Menulis ulang teks apa pun menjadi bahasa warganet Indonesia di Threads, X, Facebook Groups, dan komentar TikTok tanpa mengubah isinya. Dua mode: disaring dan lepas.",
   "author": { "name": "dipqi" },
   "homepage": "https://github.com/dipqi/warganetizer",

@@ -11,6 +11,9 @@ Tingkat keyakinan: **[K]** kuat, **[S]** sedang, **[T]** tipis.
   lain.
 - Klaster: umum (curhat, keseharian, isu viral), bola, politik, fandom (K-pop, gim),
   pencarian bertopik.
+- Pendalaman (sesi kedua): pencarian bertanggal `since:2026-06-01`, 679 post yang
+  seluruhnya dari 2026, 13.774 kata, empat klaster terpakai (acak, politik, bola, curhat).
+  Tanggal tiap post dibaca, karena pencarian tanpa batas tanggal ikut menjaring post 2014.
 - Dibuang sebelum dihitung: post bertanda bahasa Inggris dan post bertahun lama.
 
 ## 1. Metrik sasaran
@@ -33,6 +36,29 @@ Tingkat keyakinan: **[K]** kuat, **[S]** sedang, **[T]** tipis.
 | Kata berhuruf dipanjangkan per 100 kata | 0,4 sampai 1,6 | |
 | Umpatan per 1.000 kata | 1,8 sampai 8,0 | curhat dan kerja paling rendah |
 | Rasio singkatan (enam pasangan) | | 35 persen |
+
+Pendalaman mengukur jenis balasan yang lain: balasan hasil pencarian, yang biasanya
+berargumen, bukan reaksi di dalam utas viral.
+
+| Ciri | Pendalaman: rentang antarklaster | Gabungan |
+|---|---|---|
+| Median kata per post | 11 sampai 28 | 17 |
+| Post lima kata ke bawah | 4 sampai 37 persen | 18 |
+| Awal huruf kapital | 60 sampai 77 persen | 65 |
+| Awal huruf kecil | 21 sampai 37 persen | 31 |
+| Berakhir titik | 8 sampai 20 persen | 15 |
+| Berakhir tanpa tanda baca | 52 sampai 60 persen | 54 |
+| Memuat emoji | 15 sampai 36 persen | 23 |
+| Emoji per 100 kata | 1,0 sampai 3,2 | 2,0 |
+| Memuat koma | 39 sampai 69 persen | 54 |
+| Lebih dari satu baris | 14 sampai 23 persen | 18 |
+| Post memuat umpatan | 7 sampai 9 persen | 8 |
+| Umpatan per 1.000 kata | | 4,9 |
+| Rasio singkatan (enam pasangan) | | 41 persen |
+
+Dua tabel ini dua ujung satu platform. Reaksi di utas ramai: 6 kata, jarang bertitik. Balasan
+yang menanggapi isi: satu sampai tiga kalimat berkoma; di politik dan bola seperlima
+ditutup titik.
 
 ## 2. Penanda suara
 
@@ -82,6 +108,22 @@ sebagai pembuka, pertanyaan retoris berderet di debat, tanda kutip untuk meniruk
 ### 2.12 Tanda baca longgar **[S]**
 *??*, *..*, koma tanpa spasi sesudahnya, *²* atau angka 2 untuk kata ulang.
 
+### 2.13 Dua ukuran balasan **[K]**
+Reaksi pendek (2.1) berlaku di utas ramai. Di politik, bola, dan curhat, balasan yang
+menanggapi isi bermedian 19 sampai 28 kata dan berkoma; di politik dan bola seperlima
+ditutup titik. Teks
+sumber yang berisi alasan atau rincian lebih cocok dibawa ke bentuk kedua daripada
+dipotong menjadi reaksi.
+
+### 2.14 Tambahan dari pendalaman **[S]**
+- *lu* (61) kata ganti paling sering, di atas *aku* (50) dan *gw* (45), karena banyak
+  balasan ditujukan ke lawan bicara. *dia* (87) lebih sering lagi.
+- Umpatan keras lebih banyak daripada keluarga *jir* (*tolol* 10, *anjing* 8, *anjir* 8;
+  *njir* 1). Platform lain kebalikannya.
+- 😭 hampir sepertiga dari seluruh emoji. Tawa tertulis hanya keluarga *wkwk*; *haha* nol.
+- Daftar bernomor pendek (*Fact: / 1. ... / 2. ...*), pertanyaan retoris berakhir *??*,
+  kata ulang dengan tanda petik ganda (*mentang"*).
+
 ## 3. Yang bukan suara ini
 
 - *kak* di tiap kalimat, ungkapan doa di setiap balasan, emoji hati dan bunga.
@@ -111,5 +153,7 @@ Sebagai balasan netral ke akun menfess:
 
 ## 5. Yang masih kurang
 
-Rantai quote dan utas panjang bernomor. Pencarian dengan `since:` tidak mengembalikan
-hasil, jadi tidak ada post yang lebih baru dari Oktober 2026.
+Rantai quote dan utas panjang bernomor. Post Desember 2026: pencarian tidak
+mengembalikannya, jadi post terbaru yang terbaca bertanggal pertengahan Oktober 2026.
+Klaster kerja dan fandom pada pencarian bertanggal hanya 19 dan 17 post karena X membatasi
+pencarian.

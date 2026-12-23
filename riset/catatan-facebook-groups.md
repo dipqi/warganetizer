@@ -111,7 +111,120 @@ bumi datar) hampir tidak punya komentar dan hanya menyumbang 7 butir.
 16. **Kata baku tidak hilang tetapi sangat jarang:** *adalah* 8, *oleh* 6, *bahwa* 5,
     *namun* 4, *tersebut* 3, *merupakan* 1 dalam 17.655 kata.
 
+## Pendalaman: 20 grup dari deret "Related groups"
+
+Tanggal amatan: 24 Desember 2026, sesi kedua. Cara: pada halaman F1 dan F2 dibuka deret
+"Related groups", lalu dari grup yang muncul di sana dibuka deret yang sama sekali lagi.
+Semua grup yang dibaca publik; tidak ada grup yang dimasuki. Penghitungnya sama dengan
+putaran pertama. Empat grup awal tidak dibaca ulang, jadi butir di bawah semuanya baru.
+
+| Kode | Jenis grup | Komentar + balasan |
+|---|---|---|
+| F6 | shitpost dan meme | 218 |
+| F7 | curhat berat (depresi, kerja, nikah) | 489 |
+| F8 | curhat ringan dan kabar baik | 455 |
+| F9 | belajar pemrograman | 360 |
+| F10 | isu viral dan politik | 334 |
+| F11 | kartun dan animasi | 279 |
+| F12 | gim ponsel | 276 |
+| F13 | keluh kesah teknologi (HP) | 228 |
+| F14 | berbahasa Jawa | 205 |
+| F15 | video lucu | 154 |
+| F16 | posting umum | 152 |
+| F17 | humor dan curhat | 141 |
+| F18 | potongan video | 137 |
+| F19 | ilustrasi dan gambar | 117 |
+| F20 | audio dan perangkat suara | 114 |
+| F21 sampai F25 | lima grup yang hanya sedikit terbaca (teknologi, gim, komentar pilihan, umum) | 146 |
+
+Total: 401 post, 2.679 komentar, 1.126 balasan (30.254 kata pada komentar dan balasan).
+Dengan putaran pertama: 5.718 komentar dan balasan dari 25 grup.
+
+F14 hampir seluruhnya berbahasa Jawa (205 butir, 3 persen kata). Angka bentuknya (panjang,
+kapital, emoji) ikut dihitung; kata-katanya tidak dipakai untuk kamus bahasa Indonesia.
+Dua grup membuka komentar sebagai halaman tersendiri sehingga hanya sedikit yang terbaca.
+
+### Angka per jenis butir (persen butir, kecuali disebut lain)
+
+| Ciri | Post | Komentar | Balasan | Komentar putaran pertama | Balasan putaran pertama |
+|---|---|---|---|---|---|
+| Jumlah butir | 401 | 2.679 | 1.126 | 1.168 | 745 |
+| Rerata kata | 13,5 | 7,7 | 8,5 | - | - |
+| Median kata | 6 | 5 | 6 | 5 | 6 |
+| Tiga kata ke bawah | 34 | 33 | 32 | 29 | 27 |
+| Awal huruf kapital | 60 | 72 | 24 | 70 | 26 |
+| Awal huruf kecil | 20 | 24 | 73 | 21 | 69 |
+| Huruf kapital semua | 1,5 | 0,8 | 0,2 | - | - |
+| Berakhir titik | 10 | 5 | 9 | 8 | 7 |
+| Berakhir tanda tanya | 7 | 5 | 6 | - | - |
+| Berakhir tanpa tanda baca | 49 | 66 | 66 | 65 | 62 |
+| Berakhir emoji | 16 | 17 | 15 | 14 | 18 |
+| Memuat emoji | 26 | 19 | 16 | 15 | 19 |
+| Emoji per 100 kata | 3,3 | 3,3 | 2,5 | 2,7 | 2,6 |
+| Memuat tawa tertulis | 1 | 2,5 | 4 | 4 | 4 |
+| Memuat koma | 20 | 20 | 26 | 22 | 28 |
+| Memuat tagar | 10 | 0 | 0 | 0 | 0 |
+| Kata dipanjangkan per 100 kata | - | 0,25 | 0,14 | tidak diukur | tidak diukur |
+
+### Angka per grup (komentar dan balasan digabung)
+
+| Ciri | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 | F15 | F18 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Rerata kata | 9,1 | 11,7 | 5,2 | 10,7 | 7,0 | 9,7 | 7,6 | 7,6 | 5,9 | 4,1 |
+| Tiga kata ke bawah | 28 | 17 | 39 | 27 | 35 | 20 | 36 | 29 | 46 | 57 |
+| Awal huruf kapital | 53 | 57 | 60 | 46 | 58 | 55 | 48 | 59 | 70 | 65 |
+| Berakhir titik | 9 | 16 | 2 | 10 | 4 | 9 | 3 | 4 | 5 | 1 |
+| Memuat emoji | 16 | 17 | 14 | 15 | 23 | 19 | 12 | 14 | 23 | 21 |
+| Emoji per 100 kata | 2,7 | 2,3 | 3,7 | 1,6 | 3,9 | 2,4 | 2,1 | 2,1 | 5,1 | 7,1 |
+| Memuat tawa tertulis | 6 | 1 | 2 | 6 | 2 | 4 | 4 | 5 | 3 | 2 |
+| Memuat koma | 21 | 34 | 13 | 31 | 17 | 29 | 25 | 24 | 14 | 10 |
+
+### Temuan pendalaman
+
+17. **Angka putaran pertama terulang di grup yang sama sekali lain.** Median 5 dan 6 kata,
+    komentar berkapital 72 persen, balasan berhuruf kecil 73 persen, titik akhir 5 sampai 9
+    persen, emoji di 16 sampai 19 persen butir. Selisih dengan putaran pertama paling jauh
+    empat poin. Ini dasar untuk menaikkan penanda bentuk Facebook ke [K].
+18. **Jenis grup menggeser panjang dan tanda baca lebih jauh daripada platformnya.** Di
+    grup curhat berat rerata 11,7 kata, koma di 34 persen butir, titik akhir 16 persen, dan
+    tawa hampir hilang (1 persen). Di grup potongan video rerata 4,1 kata, 57 persen butir
+    tiga kata ke bawah, titik akhir 1 persen. Grup pemrograman mirip grup curhat berat pada
+    panjang dan koma, tetapi separuh butirnya berawal huruf kecil.
+19. **Emoji per 100 kata naik tajam ketika komentarnya pendek.** 1,6 di grup pemrograman,
+    7,1 di grup potongan video. Persen butir beremojinya tidak sejauh itu (15 dan 21),
+    jadi yang berubah adalah panjang komentarnya, bukan kebiasaan memakai emoji.
+20. **Urutan emoji:** 😂 199, 😹 104, 🤣 93, 🗿 70, 😭 57, 🙏 21, 😢 20, 😅 17, 😁 16, 🥀 14,
+    🔥 14, ✅ 13, 💀 10. 😹 naik ke urutan kedua. 🥀 dipakai untuk nada "layu, kasihan".
+21. **Kata ganti:** *gw* 203, *lu* 126, *gua* 95, *aku* 78, *saya* 73, *gue* 17, *gweh* 11,
+    *gwe* 8. *gue* tetap hampir tidak dipakai. *aku* dan *saya* naik di grup curhat.
+    Sapaan: *bang* 161, *mas* 73, *bg* 46, *bro* 34, *pak* 23, *kak* 12, *gan* 7, *om* 6.
+22. **Negasi:** *gak* 187, *ga* 181, *gk* 93, *tidak* 80, *nggak* 21, *g* 20, *tak* 20.
+    *gk* jauh lebih sering daripada di putaran pertama (29). Bentuk cakap 87 persen dari
+    seluruh negasi "tidak".
+23. **Singkatan tetap kalah dari bentuk lengkap:** *yg* 286 banding *yang* 378, *udh* 55
+    banding *udah* 125, *tp* 16 banding *tapi* 128, *jd* 8 banding *jadi* 125, *klo* 77
+    banding *kalo* 113 dan *kalau* 82, *org* 27 banding *orang* 211. Rasio enam pasangan 29
+    persen (putaran pertama 32). *pake* 81 banding *pakai* 18.
+24. **Partikel:** *aja* 210, *ya* 195, *sih* 89, *lah* 71, *dah* 52, *kan* 51, *mah* 50,
+    *doang* 50, *si* 48, *kok* 45, *tuh* 43, *loh* 34. Kepadatan 3,7 per 100 kata. *aj*
+    hanya 7 kali, jadi lonjakan *aj* di putaran pertama (47) datang dari sedikit penulis.
+    *deh* 7 dan *dong* 14: tetap jarang.
+25. **Umpatan 6,3 per 1.000 kata** (putaran pertama 6,5). Keluarga *jir* mendominasi:
+    *jir* 48, *njir* 40, *bjir* 14, *anjir* 10, *anjay* 8. Yang keras: *ajg* 14, *anj* 10,
+    *cok* 8, *anjing* 5, *sialan* 5, *tai* 4. *jir* dan *njir* hampir selalu di akhir
+    kalimat sebagai partikel, bukan makian ke orang.
+26. **Kata basi tetap tidak muncul:** *gaes*, *kuy*, *mantul*, *santuy*, *bestie*, *bund*,
+    *sobat* nol dalam 30.254 kata. *guys* 2.
+27. **Bentuk yang berulang:** *info ...* sebagai permintaan dua kata (*info apk*, *info
+    loker*), *doksli* (dokumen asli), *og* (asli, pertama), *klean*, *gweh*, *ngab*, *:v*
+    yang masih hidup, koreksi fakta bernada datar lalu ditutup *njir*, dan jawaban panjang
+    serius di grup pemrograman yang dibuka *menurut gw* atau *setau gw*.
+28. **Kata baku:** *akan* 29, *adalah* 26, *dapat* 14, *tersebut* 9, *sehingga* 8, *oleh*
+    6, *namun* 5, *bahwa* 4 dalam 30.254 kata, atau 3,3 per 1.000 kata. Lebih tinggi
+    daripada putaran pertama karena grup curhat dan pemrograman menulis lebih lengkap.
+
 ## Belum terwakili
 
 Grup jual beli dan grup daerah (info warga kota), grup ibu-ibu yang ramai, dan grup hobi
-yang tertutup. Semua grup yang terbaca condong ke laki-laki muda dan humor.
+yang tertutup. Grup yang terbaca masih condong ke laki-laki muda; grup curhat (F7, F8)
+menambah suara yang lebih beragam tetapi belum mewakili ibu rumah tangga dan orang tua.

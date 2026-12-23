@@ -9,8 +9,11 @@ benar-benar muncul dan di mana.
 
 - **Platform:** T = Threads, X = X, F = Facebook Groups, K = komentar TikTok.
 - **Angka** adalah jumlah kemunculan pada korpus putaran kedua platform itu: T 21.424 kata,
-  X 27.412 kata, F 17.655 kata. Korpus K kecil (567 komentar) dan tidak dihitung per kata,
-  jadi keterangan K ditulis di kolom catatan.
+  X 27.412 kata, F 17.655 kata. Pada putaran itu korpus K belum dihitung per kata, jadi
+  keterangan K di tabel utama ditulis di kolom catatan.
+- **Bagian 14** memuat hitungan pendalaman dari korpus yang sama sekali baru (T 24.052
+  kata, X 13.774, F 30.254, K 18.891), termasuk kolom K. Bila dua hitungan berbeda jauh,
+  bentuk itu bergantung pada topik, dan itu dicatat di sana.
 - **Tanda "-"** berarti bentuk itu tidak dicatat di `riset/`, bukan berarti nol.
 - **Status:** semua bentuk bertabel berstatus *hidup* per tanggal amatan. Bentuk yang
   diduga basi dikumpulkan di bagian 12.
@@ -125,8 +128,9 @@ Angka: bentuk singkat banding bentuk lengkap.
 
 Rasio singkatan pada enam pasangan yang terhitung di ketiga platform (*yg*, *udh*, *tp*,
 *jd*, *klo/kl*, *org*): T 43 persen, X 35 persen, F 32 persen. Tanpa *yg*: T 30, X 21, F
-20. K lebih tinggi lagi dan polanya lain: vokal dibuang di tengah kata (*bnget*, *skrg*,
-*emng*, *cman*, *krna*, *lmyan*, *nnton*), *b aj* (biasa aja), *y* (ya), *ap* (apa).
+20. Pendalaman: T 40, X 41, F 29, K 31. Jadi K tidak lebih padat singkatan daripada
+platform lain. Yang khas di K adalah ragam ejaannya: vokal dibuang di tengah kata (*bnget*,
+*skrg*, *emng*, *cman*, *krna*, *lmyan*, *nnton*), *b aj* (biasa aja), *y* (ya), *ap* (apa).
 
 Yang benar di semua platform:
 - **Satu penulis mencampur.** *yg* dan *yang*, *udh* dan *udah* muncul dalam post yang
@@ -144,8 +148,9 @@ Yang benar di semua platform:
 - Pengulangan sebagai penguat: *bgt bgt bgt*.
 - **Pemanjangan huruf** jatuh pada huruf terakhir kata terakhir atau kata emosi, tiga
   sampai lima kali: *bgttt*, *iyaaa*, *asliii*, *sumpahhh*, *plisss*, *capekkk*, *kerennn*.
-  Kepadatan: T 1,6 per 100 kata (bola 2,9), X 0,4 sampai 1,6 menurut klaster. F tidak
-  diukur. Hampir selalu satu kata per post.
+  Kepadatan: T 1,6 per 100 kata (bola 2,9), X 0,4 sampai 1,6 menurut klaster. Pendalaman:
+  T 1,3, X 0,4, F 0,2, K 1,5 (komentar 1,65, balasan 0,92). Hampir selalu satu kata per
+  post.
 - Huruf kapital semua untuk teriak: 11 persen balasan utas viral X, 1 sampai 5 persen di
   T. Biasanya dua sampai empat kata.
 
@@ -171,9 +176,13 @@ tawa ditulis dengan emoji. Posisi tawa: di akhir, atau berdiri sendiri.
 | T | 39 persen | 5,7 | 😭 🤣 🥹 😍 😂 🫶 🙏 🔥 ❤ |
 | X | 22 persen | 3,5 | 😭 🤣 😂 😔 😹 🙏 🤭 😅 |
 | F | 17 persen | 2,7 | 😂 🤣 🗿 😹 😭 👏 😄 |
-| K | 30 persen | tidak diukur | 😭 😂 😹 🥰 🤣 😁 🗿 |
+| K | 30 sampai 35 persen | 7,5 (pendalaman) | 😭 🗿 😂 🤣 😹 😁 🙏 🥰 |
 
-- 😭 serba guna di X, T, dan K (tertawa, kesal, gemas). Di F peran itu dipegang 😂.
+- 😭 serba guna di X, T, dan K (tertawa, kesal, gemas). Di F peran itu dipegang 😂. Di X
+  dan K 😭 sendirian hampir sepertiga dari seluruh emoji.
+- Kepadatan emoji mengikuti topik dan panjang butir: T 2,3 (belanja) sampai 14,1 (kuliner)
+  per 100 kata; F 1,6 (pemrograman) sampai 7,1 (potongan video).
+- Urutan pendalaman: T 😭 🤣 🙏 😂 🥲 🥹 🔥; F 😂 😹 🤣 🗿 😭 🙏; X 😭 🤣 😂 😹.
 - 🗿 dan 😹 untuk nada datar atau meledek, khas F dan K.
 - 🥹 dan 🫶 khas T.
 - Emoji ada di **akhir** butir. Berderet berarti satu emoji diulang (😭😭😭), bukan
@@ -212,10 +221,23 @@ tawa ditulis dengan emoji. Posisi tawa: di akhir, atau berdiri sendiri.
 | F | celetukan dua sampai empat kata yang menamai gambar; *konteks?*; *like kalo ...*; *absen*, *meluncur*; *P* sebagai salam; paragraf pengalaman bernomor di grup teknologi |
 | K | reaksi satu sampai tiga kata; emoji saja; sebut teman lalu satu kalimat; kutipan tiruan dalam tanda petik; *malah ...* dan *ternyata ...* |
 
+Tambahan dari pendalaman:
+
+| Platform | Bentuk |
+|---|---|
+| T | *warga* sebagai sapaan ke khalayak; pemilik utas berterima kasih di akhir; *ikut jawab sebagai ex ...*; *worth it*; *si paling ...*; *Awal : X / Sekarang : Y*; *Gong bgt* |
+| X | balasan berargumen satu sampai tiga kalimat; daftar bernomor pendek; *??* di akhir; kata ulang dengan tanda petik ganda (*mentang"*) |
+| F | *info ...* sebagai permintaan (*info apk*); *og*; *doksli*; *menurut gw*, *setau gw* di jawaban panjang; *njir* penutup kalimat |
+| K | *izin ...* lalu 🙏; *tertampar*; *pas lagi di fase ini*; *X>>>Y*; *... gak sih?*; *when ya ...*; *jujurly*; balasan *WKWKWKWK* |
+
 ## 12. Dugaan basi dan slang yang lebih sering dipakai merek daripada orang
 
-Kata-kata berikut **tidak tercatat sekali pun** di `riset/` dari empat platform. Tidak
-tercatat bukan bukti kata itu mati, jadi statusnya dugaan dan perlu ditinjau penutur asli:
+Kata-kata berikut tidak tercatat di putaran pertama. Pendalaman menghitung ulang
+sebagiannya: di F (30.254 kata) *gaes*, *kuy*, *mantul*, *santuy*, *bestie*, *bund*, dan
+*sobat* nol; di K (18.891 kata) *gaes* dan *bestie* nol, *bund* 1, *bun* 1; di T *bestie*
+1. *guys*, yang tidak masuk daftar ini, hidup: 9 kali di K dan 2 di F. Kata lain tidak
+dihitung ulang. Hampir tidak tercatat bukan bukti kata itu mati, jadi statusnya tetap
+dugaan dan perlu ditinjau penutur asli:
 
 *gaes*, *sobat*, *kuy*, *mantul*, *santuy*, *gercep*, *ambyar*, *unch*, *sabi*, *bestie*,
 *bund*, *auto* sebagai penguat.
@@ -227,3 +249,77 @@ bentuk iklan, bukan bentuk obrolan.
 ## 13. Umpatan
 
 Daftar dan aturan pakainya ada di `saringan.md`, karena bergantung pada mode.
+
+## 14. Hitungan pendalaman (24 Desember 2026, sesi kedua)
+
+Korpus baru, tidak tumpang tindih dengan tabel di atas: T 24.052 kata (2.050 balasan), X
+13.774 kata (679 post bertanggal 2026), F 30.254 kata (3.805 komentar dan balasan), K
+18.891 kata (2.625 komentar dan balasan). Angka adalah jumlah kemunculan yang tercatat di
+`riset/`; tanda - berarti bentuk itu tidak dicatat untuk platform tersebut, bukan nol.
+
+| Bentuk | T | X | F | K |
+|---|---|---|---|---|
+| aku | 317 | 50 | 78 | 132 |
+| gw | 57 | 45 | 203 | 214 |
+| gue | 70 | 36 | 17 | 75 |
+| gua | 37 | 8 | 95 | 101 |
+| saya | 58 | 15 | 73 | - |
+| lu | 34 | 61 | 126 | 45 |
+| kamu | 40 | - | - | 21 |
+| dia | - | 87 | - | 136 |
+| kak | 438 | - | 12 | 130 |
+| ka | 65 | - | - | 31 |
+| bang | 12 | - | 161 | 48 |
+| bg | - | - | 46 | 37 |
+| mas | 8 | - | 73 | 26 |
+| ya | 177 | 82 | 195 | 142 |
+| aja | 152 | 99 | 210 | 107 |
+| sih | 81 | 40 | 89 | 47 |
+| si | - | 37 | 48 | 67 |
+| kan | 28 | 32 | 51 | 39 |
+| kok | 37 | 18 | 45 | 51 |
+| lah | 28 | 23 | 71 | 47 |
+| tuh | 40 | 36 | 43 | - |
+| mah | 25 | 18 | 50 | - |
+| doang | - | 17 | 50 | - |
+| dah | - | - | 52 | 26 |
+| deh | 24 | 6 | 7 | - |
+| dong | 24 | 3 | 14 | - |
+| jir | - | - | 48 | 51 |
+| njir | - | 1 | 40 | 13 |
+| ga | 210 | 115 | 181 | 145 |
+| gak | 113 | 72 | 187 | 65 |
+| gk | 18 | 20 | 93 | 34 |
+| tidak | 21 | 23 | 80 | 19 |
+| yg : yang | 291 : 148 | 221 : 128 | 286 : 378 | 166 : 163 |
+| udh : udah | 47 : 119 | 27 : 68 | 55 : 125 | 30 : 77 |
+| tp : tapi | 50 : 102 | 23 : 62 | 16 : 128 | 31 : 104 (*tp* dan *tpi*) |
+| jd : jadi | 30 : 97 | 19 : 66 | 8 : 125 | 23 : 71 (*jd* dan *jdi*) |
+| klo, kl : kalo | 49 : 105 | 18 : 57 | 77 : 113 | 27 : 67 |
+| bgt : banget | 108 : 98 | - | - | 82 : 78 |
+
+| Kepadatan | T | X | F | K |
+|---|---|---|---|---|
+| Partikel per 100 kata | 3,3 | 3,5 | 3,7 | 4,1 |
+| Rasio singkatan, enam pasangan (persen) | 40 | 41 | 29 | 31 |
+| Negasi cakap banding *tidak* (persen) | 95 | 90 | 87 | 94 |
+| Emoji per 100 kata | 5,8 | 2,0 | 3,3 komentar; 2,5 balasan | 8,1 komentar; 5,2 balasan |
+| Kata dipanjangkan per 100 kata | 1,3 | 0,4 | 0,2 | 1,5 |
+| Umpatan per 1.000 kata | 2,2 | 4,9 | 6,3 | 6,4 |
+
+Yang terulang dari tabel utama, jadi bisa dipegang:
+- *aku* milik T dan *gw* milik F.
+- *kak* sapaan T dan K, *bang* sapaan F.
+- *yg* mengalahkan *yang* di T dan X, seimbang di K, kalah di F. Singkatan lain kalah dari
+  bentuk lengkapnya di keempat platform. Pengecualiannya *bgt*, yang sedikit di atas
+  *banget* di T dan K.
+- *deh* dan *dong* jarang di T, X, dan F. *jir* milik F dan K.
+- Partikel 3 sampai 4 per 100 kata di semua platform.
+
+Yang bergeser, jadi bergantung topik:
+- *gw* dan *gua* di K (315) melampaui *aku* (132) karena banyak video film dan gim.
+  Putaran pertama mencatat *aku* di video hubungan dan *gw* di video film, tanpa hitungan.
+- *gue* di T (70) kali ini di atas *gw* (57).
+- X pada balasan berargumen memakai *lu* (61) lebih sering daripada *aku* (50) dan *gw*
+  (45), karena banyak balasan ditujukan ke lawan bicara.
+- Lawan bicara: *lu* di atas *kamu* di K (45 banding 21), sebaliknya di T (34 banding 40).

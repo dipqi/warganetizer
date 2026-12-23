@@ -171,7 +171,84 @@ Total putaran kedua: 2.434 post, 27.412 kata. Total dua putaran: sekitar 3.200 p
     sebagai pembuka (*eh kirain*, *eh bentar*), *sumpah* dan *jujur* sebagai pembuka,
     pertanyaan satu kata ke penulis (*FEB ya?*), dan *X said:* untuk menirukan.
 
+## Pendalaman: pencarian bertanggal, hanya post 2026
+
+Tanggal amatan: 24 Desember 2026, sesi kedua. Dua hal berubah dari putaran sebelumnya.
+
+Pertama, **tanggal tiap post sekarang dibaca.** Pada pencarian urutan terbaru tanpa batas
+tanggal, hasil yang digulir beberapa layar melompat dari Oktober 2026 langsung ke post
+tahun 2014. Putaran pendalaman memakai `since:2026-06-01` dan membuang tiap post yang
+tanggalnya memuat tahun, jadi 679 post di bawah seluruhnya dari 2026. Angka putaran
+pertama dari pencarian bertopik (X3, X4) kemungkinan tercampur post lama; bila berbeda
+dengan angka di bagian ini, bagian ini yang dipakai.
+
+Kedua, **X membatasi pencarian.** Setelah tiga atau empat pencarian yang digulir, halaman
+menampilkan pesan galat dan hanya memberi belasan post. Pengumpulan dihentikan di situ.
+Klaster kerja dan fandom karena itu sangat kecil dan hanya dipakai sebagai catatan.
+
+Post enam kata ke atas tanpa satu pun kata fungsi Indonesia dilewati: 39 post (5 persen),
+kebanyakan Tagalog dan Melayu. `since:` dengan tanggal Desember tetap kosong, jadi post
+terbaru yang terbaca bertanggal pertengahan Oktober 2026.
+
+| Ciri (persen post) | X6 acak | X7 politik | X8 bola | X9 curhat | Gabungan |
+|---|---|---|---|---|---|
+| Post | 250 | 190 | 103 | 100 | 679 |
+| Rerata kata | 14,3 | 21,8 | 26,7 | 22,0 | 20,3 |
+| Median kata | 11 | 20 | 28 | 19 | 17 |
+| Tiga kata ke bawah | 23 | 2 | 3 | 5 | 10 |
+| Lima kata ke bawah | 37 | 7 | 4 | 9 | 18 |
+| Awal huruf kapital | 62 | 71 | 77 | 60 | 65 |
+| Awal huruf kecil | 34 | 25 | 21 | 37 | 31 |
+| Huruf kapital semua | 3 | 3 | 0 | 3 | 2 |
+| Berakhir titik | 8 | 20 | 20 | 12 | 15 |
+| Berakhir tanda tanya | 4 | 5 | 5 | 1 | 4 |
+| Berakhir tanpa tanda baca | 60 | 52 | 52 | 53 | 54 |
+| Berakhir emoji | 20 | 12 | 15 | 24 | 18 |
+| Memuat emoji | 26 | 15 | 18 | 36 | 23 |
+| Emoji per 100 kata | 3,1 | 1,1 | 1,0 | 3,2 | 2,0 |
+| Memuat tawa tertulis | 4 | 2 | 7 | 7 | 5 |
+| Memuat koma | 39 | 59 | 69 | 58 | 54 |
+| Lebih dari satu baris | 14 | 23 | 21 | 16 | 18 |
+| Memuat tagar | 0 | 2 | 1 | 1 | 1 |
+| Post berumpatan | 8 | 8 | 7 | 9 | 8 |
+
+Gabungan memuat 36 post dari klaster kerja (19) dan fandom (17). Gabungan lain: ada kata
+berkapital semua di 13 persen post; titik di tengah post 25 persen; kata dipanjangkan 0,4
+per 100 kata; umpatan 4,9 per 1.000 kata.
+
+### Temuan pendalaman
+
+26. **Balasan hasil pencarian jauh lebih panjang daripada balasan di dalam utas.** Median
+    11 sampai 28 kata, sedangkan balasan di utas viral (putaran kedua) median 6. Pencarian
+    menjaring balasan yang memuat kata kunci, dan balasan seperti itu biasanya berargumen.
+    Dua sumber ini melengkapi, bukan saling mengoreksi.
+27. **Politik dan bola menulis kalimat lengkap:** titik akhir 20 persen, koma di 59 dan 69
+    persen post, seperlima lebih dari satu baris. Awal huruf kapital 71 dan 77 persen.
+28. **Curhat paling banyak huruf kecil dan emoji:** 37 persen berawal huruf kecil, 36
+    persen beremoji, 24 persen ditutup emoji.
+29. **Umpatan merata di semua klaster:** 7 sampai 9 persen post memuat umpatan, termasuk
+    bola dan curhat. Yang keras lebih banyak daripada di platform lain: *tolol* 10,
+    *anjing* 8, *anjir* 8, *kontol* 5, *ajg* 4, *bangsat* 4, *goblok* 4, *bajingan* 4,
+    *bodoh* 4, *babi* 3. Keluarga *jir* justru jarang (*njir* 1, *bjir* 1).
+30. **Kata ganti:** *lu* 61, *aku* 50, *gw* 45, *gue* 36, *saya* 15, *gua* 8. *lu* paling
+    sering karena banyak balasan menyerang lawan bicara. *dia* 87 dan *mereka* 53:
+    balasan lebih sering membicarakan pihak ketiga daripada diri sendiri.
+31. **Singkatan:** *yg* 221 banding *yang* 128, *udh* 27 banding *udah* 68, *tp* 23
+    banding *tapi* 62, *jd* 19 banding *jadi* 66, *klo/kl* 18 banding *kalo* 57 dan
+    *kalau* 40, *org* 27 banding *orang* 64, *jg* 30 banding *juga* 81. Rasio enam
+    pasangan 41 persen (putaran kedua 35).
+32. **Partikel 3,5 per 100 kata:** *aja* 99, *ya* 82, *sih* 40, *si* 37, *tuh* 36, *kan*
+    32, *lah* 23, *kok* 18, *mah* 18, *doang* 17. *dong* 3 dan *deh* 6. Negasi: *ga* 115,
+    *gak* 72, *tidak* 23, *gk* 20; bentuk cakap 90 persen.
+33. **Emoji:** 😭 88, 🤣 38, 😂 13, 😹 12, 😅 9, 😡 8. 😭 hampir sepertiga seluruh emoji.
+    Tawa tertulis: *wkwk* 13, *wkwkwk* 7; keluarga *haha* nol.
+34. **Bentuk yang berulang:** pembuka *lah tolol,* dan *yeh najis* ke lawan debat;
+    daftar bernomor *Fact: / 1. ... / 2. ...*; pertanyaan retoris berakhir *??* lalu kata
+    Inggris (*Whyy ?*); *nder* ke pengirim menfess (5); *mentang"* dengan tanda petik
+    ganda untuk kata ulang; sindiran pakai emoji manis (🤗) setelah kalimat kasar.
+
 ## Belum terwakili
 
-Rantai quote dan utas panjang bernomor. Pencarian dengan `since:` tidak mengembalikan
-hasil, jadi tidak ada post yang lebih baru dari Oktober 2026.
+Rantai quote dan utas panjang bernomor. Post Desember 2026: pencarian tidak
+mengembalikannya. Klaster kerja dan fandom untuk pencarian bertanggal (pembatasan X
+menghentikan pengumpulan di 19 dan 17 post).

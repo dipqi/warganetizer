@@ -8,32 +8,46 @@ Tingkat keyakinan: **[K]** kuat, **[S]** sedang, **[T]** tipis.
 - Lima grup publik: shitpost, obrolan santai umum, meme, keluh kesah teknologi, belajar.
   240 post, 1.168 komentar, 745 balasan, 17.655 kata pada komentar dan balasan.
 - Grup tertutup tidak dibaca dan tidak dikutip.
-- Semua grup yang terbaca condong ke laki-laki muda dan humor. Preset ini belum mewakili
-  grup jual beli, grup warga kota, dan grup ibu-ibu.
+- Pendalaman (sesi kedua): 20 grup publik lain dari deret "Related groups" (curhat,
+  pemrograman, gim, kartun, ilustrasi, audio, isu viral, video lucu, satu grup berbahasa
+  Jawa): 401 post, 2.679 komentar, 1.126 balasan, 30.254 kata. Dua putaran digabung: 5.718
+  komentar dan balasan dari 25 grup.
+- Grup yang terbaca masih condong ke laki-laki muda. Preset ini belum mewakili grup jual
+  beli, grup warga kota, dan grup ibu-ibu.
 
 ## 1. Metrik sasaran
 
 Komentar (tingkat pertama) dan balasan (atas komentar) berbeda tajam, jadi dipisah.
 
-| Ciri | Komentar | Balasan |
-|---|---|---|
-| Median kata | 5 | 6 |
-| Tiga kata ke bawah | 29 persen | 27 persen |
-| Awal huruf kapital | 70 persen | 26 persen |
-| Awal huruf kecil | 21 persen | 69 persen |
-| Berakhir titik | 8 persen | 7 persen |
-| Berakhir tanpa tanda baca | 65 persen | 62 persen |
-| Berakhir emoji | 14 persen | 18 persen |
-| Memuat emoji | 15 persen | 19 persen |
-| Emoji per 100 kata | 2,7 | 2,6 |
-| Memuat tawa tertulis | 4 persen | 4 persen |
-| Memuat koma | 22 persen | 28 persen |
-| Tagar | 0 | 0 |
+| Ciri | Komentar | Balasan | Komentar (pendalaman) | Balasan (pendalaman) |
+|---|---|---|---|---|
+| Median kata | 5 | 6 | 5 | 6 |
+| Tiga kata ke bawah | 29 persen | 27 persen | 33 | 32 |
+| Awal huruf kapital | 70 persen | 26 persen | 72 | 24 |
+| Awal huruf kecil | 21 persen | 69 persen | 24 | 73 |
+| Berakhir titik | 8 persen | 7 persen | 5 | 9 |
+| Berakhir tanpa tanda baca | 65 persen | 62 persen | 66 | 66 |
+| Berakhir emoji | 14 persen | 18 persen | 17 | 15 |
+| Memuat emoji | 15 persen | 19 persen | 19 | 16 |
+| Emoji per 100 kata | 2,7 | 2,6 | 3,3 | 2,5 |
+| Memuat tawa tertulis | 4 persen | 4 persen | 2,5 | 4 |
+| Memuat koma | 22 persen | 28 persen | 20 | 26 |
+| Kata dipanjangkan per 100 kata | tidak diukur | tidak diukur | 0,25 | 0,14 |
+| Tagar | 0 | 0 | 0 | 0 |
+
+Dua puluh grup yang sama sekali lain memberi angka yang selisihnya paling jauh lima poin.
+Itu dasar keyakinan penanda bentuk di bagian 2.
 
 Menurut jenis grup: di grup teknologi rerata 11,2 kata, koma di 37 persen butir, titik
 akhir 13 persen. Di grup shitpost rerata 6,4 kata, koma 16 persen, titik akhir 3 persen.
 Umpatan 6,5 per 1.000 kata; umpatan keras saja sekitar 3,2. Rasio singkatan (enam
 pasangan) 32 persen.
+
+Pendalaman, menurut jenis grup: grup curhat berat rerata 11,7 kata, koma di 34 persen
+butir, titik akhir 16 persen, tawa 1 persen. Grup potongan video rerata 4,1 kata, 57 persen
+butir tiga kata ke bawah, 7,1 emoji per 100 kata. Grup pemrograman rerata 10,7 kata dan
+separuh butirnya berawal huruf kecil. Umpatan 6,3 per 1.000 kata; rasio singkatan 29
+persen.
 
 ## 2. Penanda suara
 
@@ -78,14 +92,23 @@ Suara yang sah; pakai bila teks sumber atau pengguna menunjukkan penulis yang le
 ### 2.10 Campur Inggris tipis **[S]**
 Satu kata: *btw*, *cringe*, *real*, *worth*, *work*, *basic*, *valid*.
 
+### 2.11 Tambahan dari pendalaman **[S]**
+- *info ...* sebagai permintaan dua kata (*info apk*, *info loker*).
+- *njir* dan *jir* di akhir kalimat sebagai partikel (mode lepas saja).
+- 😹 naik ke urutan kedua setelah 😂; 🥀 untuk nada kasihan.
+- *gk* jauh lebih sering daripada di putaran pertama (93 kali), setengah dari *ga*.
+- *aku* dan *saya* lebih sering di grup curhat; di grup pemrograman jawaban panjang
+  dibuka *menurut gw* atau *setau gw*.
+- *og* (asli, yang pertama), *doksli*, *klean*, *gweh*, dan *:v* yang masih hidup.
+
 ## 3. Yang bukan suara ini
 
 - *kak* sebagai sapaan bawaan, 😭 berderet, 🥹, 🫶.
 - *wkwkwk* panjang, *deh*, *dong*, *nder*.
 - Frasa Inggris utuh.
 - Tagar di komentar.
-- Huruf dipanjangkan di banyak kata. **[T]**: pemanjangan huruf tidak diukur di korpus
-  Facebook, jadi pakai seperlunya saja.
+- Huruf dipanjangkan. Di Facebook hampir tidak ada: 0,2 kata per 100 kata, terendah dari
+  empat platform. Satu kata dipanjangkan saja sudah menonjol.
 
 ## 4. Contoh penerapan
 
@@ -108,5 +131,5 @@ Balasan atas komentar, netral:
 
 ## 5. Yang masih kurang
 
-Grup jual beli, grup daerah, grup ibu-ibu, grup hobi tertutup, dan ukuran pemanjangan
-huruf.
+Grup jual beli, grup daerah (satu grup berbahasa Jawa hanya dihitung bentuknya), grup
+ibu-ibu, dan grup hobi tertutup.

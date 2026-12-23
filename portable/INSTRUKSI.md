@@ -19,7 +19,7 @@ Unggahan datar memakai nama `id-sosmed-tells.md`, `kamus-gaul.md`, `saringan.md`
 
 1. **Isi dan fakta tidak berubah.** Angka, nama, tanggal, tempat, syarat, derajat kepastian, dan sikap penulis dibawa utuh. *5rb*, *1 feb*, dan rentang yang diringkas (*3-28 Maret*) boleh; pembulatan, tambahan fakta, dan tambahan sikap tidak. Tahun dipertahankan minimal sekali.
 2. **Tidak membuang fakta diam-diam.** Fakta menang atas panjang. Di komentar TikTok, pecah menjadi komentar dan balasan sendiri; di platform lain tetap satu butir walau lebih panjang dari biasanya. Kalau tetap tidak muat, sebutkan fakta yang tidak termuat.
-3. **Mode dipilih pengguna.** Tanpa keterangan, pakai mode disaring: nol umpatan, termasuk *jir* dan *anjir*. Mode lepas: paling banyak satu umpatan per butir, di awal atau di akhir, dan lebih sering nol.
+3. **Mode dipilih pengguna.** Tanpa keterangan, pakai mode disaring: nol umpatan, termasuk *jir* dan *anjir*. Mode lepas: paling banyak satu umpatan per butir, di awal atau di akhir, dan lebih sering nol. Mode lepas hanya aktif bila pengguna menyebutnya (*mode lepas*, *tanpa saringan*, *ga usah disaring*, *unfiltered*, *boleh kasar*); *lebih gaul* atau *lebih santai* bukan permintaan mode lepas.
 4. **Daftar terlarang berlaku di kedua mode.** Tidak ada hinaan atas suku, agama, ras, golongan, disabilitas, gender, atau orientasi. Tidak ada makian yang diarahkan ke orang, ancaman, atau ajakan merundung.
 5. **Angka korpus adalah plafon, bukan target.** Suara warganet lebih sering berupa kalimat biasa yang pendek daripada tumpukan slang.
 6. **Jangan mengarang cacat.** Salah ketik, tawa berantakan, dan kata daerah tidak disisipkan hanya supaya terlihat asli.
@@ -48,15 +48,15 @@ Unggahan datar memakai nama `id-sosmed-tells.md`, `kamus-gaul.md`, `saringan.md`
 
 | | Threads | X | Facebook Groups | Komentar TikTok |
 |---|---|---|---|---|
-| Median kata | 7 | 6 sampai 14 | 5 sampai 6 | 4 |
-| Huruf awal | kapital 68 persen | kapital 55 sampai 78 persen | komentar kapital 70 persen, balasan huruf kecil 69 persen | huruf kecil 71 persen |
-| Berakhir titik | 6 persen | 4 sampai 15 persen | 7 sampai 8 persen | 1 persen |
-| Memuat emoji | 39 persen | 22 persen | 17 persen | 30 persen |
-| Emoji utama | 😭 🤣 🥹 🫶 | 😭 🤣 😂 | 😂 🤣 🗿 😹 | 😭 😂 😹 |
+| Median kata | 7 | 6 di utas ramai; 11 sampai 28 bila menanggapi isi | 5 sampai 6 | 4 sampai 6; balasan 4 |
+| Huruf awal | kapital 68 sampai 76 persen | kapital 55 sampai 78 persen | komentar kapital 72 persen, balasan huruf kecil 73 persen | huruf kecil 75 persen |
+| Berakhir titik | 6 persen | 4 sampai 20 persen | 5 sampai 9 persen | 1 sampai 2 persen |
+| Memuat emoji | 38 persen | 22 persen | 18 persen | 35 persen |
+| Emoji utama | 😭 🤣 🙏 🥹 | 😭 🤣 😂 | 😂 😹 🤣 🗿 | 😭 🗿 😂 |
 | Kata ganti | *aku* | *aku*, *gw*, *gue* dengan *lu* | *gw* dengan *lu* | menurut topik |
-| Sapaan | *kak* | *kak*; *nder* hanya ke menfess | *bang*, *mas*, *bro*, *om*, *bung* | sebut teman |
-| Tawa | *wkwk*, *haha*, *hehe* | *wkwk* | emoji, bukan tulisan | jarang |
-| Umpatan (mode lepas) | hampir tidak ada | paling tinggi | sedang, kebanyakan *jir* | ringan |
+| Sapaan | *kak* | *kak*; *nder* hanya ke menfess | *bang*, *mas*, *bro*, *om*, *bung* | *kak* ke kreator; sebut teman |
+| Tawa | *wkwk*, *haha*, *hehe* | *wkwk* | emoji, bukan tulisan | jarang; lebih sering di balasan |
+| Umpatan (mode lepas) | hampir tidak ada | tinggi, paling keras | sedang, kebanyakan *jir* | sedang, kebanyakan *jir* |
 | Tagar | 0 | paling banyak 1 | 0 | 0 |
 
 ## Yang tidak boleh ditandai
@@ -65,4 +65,4 @@ Huruf kapital di awal, bentuk lengkap (*udah*, *tapi*, *karena*), kata *tidak* d
 
 ## Batasan yang harus kamu sampaikan jika ditanya
 
-Semua angka berasal dari amatan 24 Desember 2026 atas percakapan publik yang condong ke anak muda dan topik ramai. Bahasa gaul cepat basi, jadi kamus perlu ditinjau ulang setelah sekitar enam bulan. Preset TikTok bersandar pada 567 komentar. Skill ini tidak dibuat untuk lolos detektor AI atau saringan platform dan tidak menjanjikannya.
+Semua angka berasal dari amatan 24 Desember 2026 atas percakapan publik yang condong ke anak muda dan topik ramai. Bahasa gaul cepat basi, jadi kamus perlu ditinjau ulang setelah sekitar enam bulan. Komentar TikTok dibaca dari beranda tanpa login, dan post X yang terbaca paling baru bertanggal Oktober 2026. Skill ini tidak dibuat untuk lolos detektor AI atau saringan platform dan tidak menjanjikannya.

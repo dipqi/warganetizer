@@ -8,7 +8,11 @@ berulang tetapi tidak dihitung, atau hanya di sebagian klaster), **[T]** tipis.
 - Tanggal amatan: 24 Desember 2026. Rincian di `riset/catatan-threads.md`.
 - Putaran pertama: 8 halaman, sekitar 760 baris. Putaran kedua: 23 utas, 1.802 balasan,
   21.424 kata. Angka di bawah memakai putaran kedua kecuali disebut lain.
-- Klaster: umum (rumah, kerja, makanan, belanja), bola, politik, kerjaan.
+- Pendalaman (sesi kedua, hari yang sama): 25 utas di delapan klaster baru (kuliner, gawai,
+  kuliah, hiburan dan K-pop, keluarga, kota, belanja, receh), 2.050 balasan, 24.052 kata.
+  Angka gabungannya hampir sama dengan putaran kedua; yang berubah rentang antarklaster.
+- Klaster: umum (rumah, kerja, makanan, belanja), bola, politik, kerjaan, lalu delapan
+  klaster pendalaman di atas.
 - Dikecualikan: akun jualan yang menumpang di kolom balasan, balasan buatan mesin, dan
   hasil pencarian K-pop yang ternyata berbahasa asing.
 - Yang masuk repo hanya angka agregat dan daftar penanda. Contoh di bagian 4 disusun
@@ -16,24 +20,29 @@ berulang tetapi tidak dihitung, atau hanya di sebagian klaster), **[T]** tipis.
 
 ## 1. Metrik sasaran
 
-| Ciri | Rentang antarklaster | Gabungan |
-|---|---|---|
-| Median kata per balasan | 6 sampai 10 | 7 |
-| Balasan lima kata ke bawah | 31 sampai 50 persen | 40 |
-| Awal huruf kapital | 67 sampai 70 persen | 68 |
-| Awal huruf kecil | 25 sampai 29 persen | 27 |
-| Berakhir titik | 3 sampai 9 persen | 6 |
-| Berakhir tanpa tanda baca | 41 sampai 54 persen | 50 |
-| Berakhir emoji | 26 sampai 38 persen | 29 |
-| Memuat emoji | 33 sampai 45 persen | 39 |
-| Emoji per 100 kata | 4,6 sampai 11,5 | 5,7 |
-| Memuat tawa tertulis | 5 sampai 7 persen | 6 |
-| Memuat koma | 18 sampai 38 persen | 30 |
-| Lebih dari satu paragraf | 11 sampai 14 persen | 12 |
-| Kata berhuruf dipanjangkan per 100 kata | 1,2 sampai 2,9 | 1,6 |
-| Umpatan per 1.000 kata | | sekitar 1,3 |
-| Rasio singkatan (enam pasangan) | | 43 persen |
-| Tagar | | 0 |
+| Ciri | Rentang antarklaster | Gabungan | Pendalaman: rentang; gabungan |
+|---|---|---|---|
+| Median kata per balasan | 6 sampai 10 | 7 | 5 sampai 12; 7 |
+| Balasan lima kata ke bawah | 31 sampai 50 persen | 40 | 39 (per klaster hanya tiga kata ke bawah: 15 sampai 35) |
+| Awal huruf kapital | 67 sampai 70 persen | 68 | 67 sampai 85; 76 |
+| Awal huruf kecil | 25 sampai 29 persen | 27 | 14 sampai 31; 22 |
+| Berakhir titik | 3 sampai 9 persen | 6 | 3 sampai 12; 6 |
+| Berakhir tanpa tanda baca | 41 sampai 54 persen | 50 | 31 sampai 64; 48 |
+| Berakhir emoji | 26 sampai 38 persen | 29 | 17 sampai 49; 31 |
+| Memuat emoji | 33 sampai 45 persen | 39 | 19 sampai 59; 38 |
+| Emoji per 100 kata | 4,6 sampai 11,5 | 5,7 | 2,3 sampai 14,1; 5,8 |
+| Memuat tawa tertulis | 5 sampai 7 persen | 6 | 2 sampai 9; 6,5 |
+| Memuat koma | 18 sampai 38 persen | 30 | 17 sampai 42; 28 |
+| Lebih dari satu paragraf | 11 sampai 14 persen | 12 | 12 |
+| Kata berhuruf dipanjangkan per 100 kata | 1,2 sampai 2,9 | 1,6 | 0,6 sampai 2,2; 1,3 |
+| Umpatan per 1.000 kata | | sekitar 1,3 | 2,2 |
+| Rasio singkatan (enam pasangan) | | 43 persen | 40 |
+| Tagar | | 0 | 0,1 persen balasan |
+
+Rentang pendalaman lebih lebar karena klasternya lebih beragam. Kuliner paling banyak
+emoji (59 persen balasan) dan paling sering ditutup emoji. Belanja dan uang paling panjang
+(median 12 kata) dan paling banyak koma. Receh paling pendek. Pilih ujung rentang menurut
+topik teks sumbernya.
 
 ## 2. Penanda suara
 
@@ -85,6 +94,18 @@ hubungan: *aku* dan *kamu*.
 *ya*, *aja*, *sih/si*, *kok/ko*, *ni/nih*, *dah*, *kan*, *deh*. *ko* dan *ni* tanpa huruf
 akhir sering. *kek* hampir tidak dipakai (6 kali); pakai *kaya* atau *kayak*.
 
+### 2.12 Tambahan dari pendalaman **[S]**
+- *kak* makin dominan: satu sapaan tiap 48 kata, dan kata paling sering di korpus
+  pendalaman. Sapaan ke khalayak: *warga* (*makasih ya wargaaa*).
+- Pemilik utas menutup dengan terima kasih ke semua pembalas.
+- Jawaban berpengalaman dibuka *ikut jawab sebagai ex ...* lalu daftar bernomor beberapa
+  baris. Ini bentuk yang sah untuk teks sumber yang berisi langkah atau rincian.
+- *worth it* adalah frasa Inggris paling sering (35 kali), di utas gawai dan belanja.
+- *si paling ...* untuk meledek, *Gong bgt sih ini*, *Ketawa bgt*, *Ciyeee yg ...*.
+- Utas fandom: jawaban berupa nama lalu emoji, atau *Awal : X / Sekarang : Y*.
+- Umpatan mengelompok di utas receh (11 persen balasannya); di klaster lain di bawah 4
+  persen balasan.
+
 ## 3. Yang bukan suara ini
 
 - Huruf kecil semua. Itu suara subkelompok komedi dan curhat anak muda, bukan Threads
@@ -120,6 +141,6 @@ bertanya:
 
 ## 5. Yang masih kurang
 
-Fandom berbahasa Indonesia, teknologi, dan pembedaan balasan tingkat pertama dari balasan
-atas balasan (halaman Threads tidak memberi tanda yang bisa dibaca). Satu utas berbahasa
+Pembedaan balasan tingkat pertama dari balasan atas balasan (halaman Threads tidak memberi
+tanda yang bisa dibaca). Otomotif, parenting, dan olahraga selain bola. Satu utas berbahasa
 Melayu Malaysia ikut terhitung di klaster kerjaan.

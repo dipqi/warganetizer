@@ -7,7 +7,7 @@ compatibility: "Langkah mengukur memakai Python 3 (pustaka standar). Tanpa Pytho
 
 # Warganetizer
 
-**Versi 0.1.0, 24 Desember 2026.** Untuk memastikan versi mana yang aktif, tanya saja
+**Versi 0.2.0, 24 Desember 2026.** Untuk memastikan versi mana yang aktif, tanya saja
 "warganetizer versi berapa" dan jawabannya diambil dari baris ini.
 
 Turunan dari [humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) 1.7.3
@@ -19,7 +19,12 @@ teks ke bahasa obrolan warganet.
 Riwayat singkat. 0.1.0 rilis awal: empat preset platform, kamus gaul, katalog pola, dua
 mode saringan, dan `scripts/metrik_sosmed.py`, semuanya dikalibrasi dari amatan langsung
 pada 24 Desember 2026 (sekitar 3.200 post X, 2.560 butir Threads, 1.913 komentar dan
-balasan Facebook Groups, 567 komentar TikTok).
+balasan Facebook Groups, 567 komentar TikTok). 0.2.0 pendalaman riset pada hari yang sama
+dari korpus yang sama sekali baru: 3.805 komentar dan balasan dari 20 grup Facebook lain,
+2.625 komentar dan balasan TikTok dengan hitungan per kata, 2.050 balasan Threads di
+delapan klaster baru, dan 679 post X bertanggal 2026. Ambang TikTok tidak lagi perkiraan,
+beberapa plafon digeser mengikuti klaster tertinggi yang baru, dan kamus mendapat kolom
+TikTok (bagian 14).
 
 ## Kapan skill ini dipakai
 
@@ -81,6 +86,12 @@ Sikap perlu dikunci karena penanda emosi membawa pendirian. Pengumuman kenaikan 
 yang ditulis ulang dengan 😭 atau *anjir* sudah menjadi keluhan, padahal pengguna bisa saja
 pihak yang mengumumkannya. Keluhan, tawa, dan umpatan hanya masuk bila sumber atau
 pengguna memang menyatakannya. Mode lepas mengizinkan umpatan; ia tidak mewajibkannya.
+
+Pengguna memilih mode lepas dengan menyebutnya: *mode lepas*, *tanpa saringan*, *ga usah
+disaring*, *unfiltered*, *boleh kasar*, atau *versi yang ga disaring*. Permintaan *lebih
+gaul*, *lebih santai*, atau *lebih berani* bukan permintaan mode lepas; itu soal register,
+dan tetap dikerjakan di mode disaring. Pilihan mode berlaku untuk permintaan itu dan
+revisinya, tidak terbawa ke teks berikutnya kecuali pengguna bilang begitu.
 
 Kalau pengguna melampirkan contoh tulisannya sendiri, pakai itu sebagai acuan suara dan
 sebutkan bahwa preset platform hanya menjadi pelengkap.
@@ -259,6 +270,9 @@ Polanya: B1, B2, B3, B4, B10, D2, D3, dan angka "lebih dari dua tahun" bergeser 
   folder `riset/` di repo sebelum mempercayai kamus.
 - Korpusnya percakapan publik yang condong ke anak muda dan topik ramai. Grup tertutup,
   grup ibu-ibu, grup jual beli, dan komunitas daerah belum terwakili.
-- Preset TikTok bersandar pada 567 komentar tanpa hitungan per kata.
+- Komentar TikTok dibaca dari beranda tanpa login (3.192 butir dari 36 video). Komentar di
+  video jualan dan siaran langsung belum terwakili.
+- X membatasi pencarian, jadi balasan bertanggal 2026 hanya 679 post dan klaster kerja
+  serta fandomnya tipis.
 - Skill ini tidak menjanjikan teksnya lolos detektor AI atau saringan platform, dan tidak
   dibuat untuk itu.

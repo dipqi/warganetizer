@@ -3,7 +3,7 @@
 metrik_sosmed.py - pengukur gaya teks sosmed bahasa Indonesia untuk skill
 warganetizer.
 
-Versi 0.1 (skill 0.1.0), 24 Desember 2026. Diadaptasi dari scripts/metrik.py milik
+Versi 0.2 (skill 0.2.0), 24 Desember 2026. Diadaptasi dari scripts/metrik.py milik
 humanizer-indonesia 1.7.3 (Pribadi Mumpuni Adhi, MIT). Yang dipertahankan: bentuk dict
 PRESET berisi rentang (min, maks), fungsi status, dan prinsip bahwa ambang diambil dari
 nilai yang benar-benar muncul di korpus. Yang diganti: seluruh metrik akademik (verba
@@ -21,8 +21,8 @@ Cara membaca hasil:
     lebih, karena pada satu butir nilainya cuma 0 atau 100.
   - Lulus semua baris tidak membuktikan teksnya terdengar asli.
 
-Sumber ambang ada di references/voice-*.md dan riset/. Ambang bertanda [T] di bawah tidak
-berasal dari ukuran langsung.
+Sumber ambang ada di references/voice-*.md dan riset/. Sejak 0.2.0 semua ambang platform
+berasal dari ukuran langsung; ambang terlalu_gaul() tetap penilaian penyusun.
 
 Pakai:
     python scripts/metrik_sosmed.py draf.txt --platform threads --mode disaring
@@ -123,63 +123,64 @@ EMOJI_PRESENTASI = set("🚀✨💡✅📌👉🎯📢🔑⭐")
 
 PRESET = {
     "threads": {
-        "partikel": (None, 7.0),        # korpus 3,7 per 100 kata
-        "singkatan": (None, 65.0),      # korpus 43 persen
+        "partikel": (None, 7.0),        # korpus 3,7 per 100 kata; pendalaman 3,3
+        "singkatan": (None, 65.0),      # korpus 43 persen; pendalaman 40
         "cakap": (50.0, None),          # korpus 81 persen
-        "emoji": (None, 12.0),          # klaster tertinggi 11,5 (bola)
+        "emoji": (None, 15.0),          # klaster tertinggi 14,1 (kuliner); bola 11,5
         "panjang_huruf": (None, 3.5),   # klaster tertinggi 2,9 (bola)
         "formal": (None, 5.0),          # korpus 1,1 per 1.000 kata
         "tagar": (None, 0),
-        "kata_per_butir": (None, 45.0),  # tiga kali rerata klaster tertinggi (15,0)
-        "titik_akhir": (None, 15.0),    # klaster tertinggi 9 persen
-        "awal_kapital": (45.0, 90.0),   # klaster 67 sampai 70; putaran pertama 38 sampai 92
-        "umpatan_lepas": (None, 3.0),   # korpus sekitar 1,3 per 1.000 kata
-        "acuan": "median 7 kata; awal kapital 68 persen; berakhir titik 6; memuat emoji 39",
+        "kata_per_butir": (None, 60.0),  # tiga kali rerata klaster tertinggi (20,8, belanja)
+        "titik_akhir": (None, 15.0),    # klaster tertinggi 12 persen (belanja)
+        "awal_kapital": (45.0, 90.0),   # klaster 67 sampai 85; putaran pertama 38 sampai 92
+        "umpatan_lepas": (None, 4.0),   # korpus 1,3 sampai 2,2 per 1.000 kata
+        "acuan": "median 7 kata; awal kapital 68 sampai 76 persen; berakhir titik 6; "
+                 "memuat emoji 38",
     },
     "x": {
-        "partikel": (None, 7.0),        # korpus 3,9
-        "singkatan": (None, 55.0),      # korpus 35
+        "partikel": (None, 7.0),        # korpus 3,9; pendalaman 3,5
+        "singkatan": (None, 55.0),      # korpus 35; pendalaman 41
         "cakap": (50.0, None),          # korpus 86
         "emoji": (None, 6.0),           # klaster tertinggi 5,0 (utas viral)
         "panjang_huruf": (None, 2.0),   # klaster tertinggi 1,6
         "formal": (None, 5.0),
         "tagar": (None, 1),
-        "kata_per_butir": (None, 65.0),  # tiga kali rerata klaster tertinggi (21,8)
-        "titik_akhir": (None, 25.0),    # politik putaran pertama 24 persen
+        "kata_per_butir": (None, 80.0),  # tiga kali rerata klaster tertinggi (26,7, bola)
+        "titik_akhir": (None, 25.0),    # politik dan bola 20 persen; putaran pertama 24
         "awal_kapital": (40.0, 90.0),   # klaster 55 sampai 78
         "umpatan_lepas": (None, 10.0),  # korpus 8,0; 9,3 dengan daftar diperluas
-        "acuan": "median 6 sampai 14 kata; awal kapital 55 sampai 78 persen; "
-                 "berakhir titik 4 sampai 15; memuat emoji 22",
+        "acuan": "median 6 kata di utas, 11 sampai 28 di balasan berargumen; awal kapital "
+                 "55 sampai 78 persen; berakhir titik 4 sampai 20; memuat emoji 22",
     },
     "fbgroup": {
-        "partikel": (None, 7.0),        # korpus 3,4
-        "singkatan": (None, 50.0),      # korpus 32
+        "partikel": (None, 7.0),        # korpus 3,4; pendalaman 3,7
+        "singkatan": (None, 50.0),      # korpus 32; pendalaman 29
         "cakap": (50.0, None),          # korpus 79
-        "emoji": (None, 4.5),           # tertinggi 3,8 (post)
-        "panjang_huruf": (None, 2.0),   # [T] tidak diukur di Facebook
-        "formal": (None, 5.0),          # korpus 1,5
+        "emoji": (None, 8.0),           # grup tertinggi 7,1 (potongan video); gabungan 3,3
+        "panjang_huruf": (None, 1.5),   # korpus 0,2; grup tertinggi 0,6
+        "formal": (None, 5.0),          # korpus 1,5 sampai 3,3
         "tagar": (None, 0),
-        "kata_per_butir": (None, 35.0),  # tiga kali rerata grup tertinggi (11,2)
-        "titik_akhir": (None, 15.0),    # grup teknologi 13 persen
-        "awal_kapital": (20.0, 85.0),   # komentar 70 persen, balasan 26
-        "umpatan_lepas": (None, 8.0),   # korpus 6,5
-        "acuan": "median 5 kata; komentar awal kapital 70 persen, balasan awal huruf "
-                 "kecil 69; berakhir titik 8; memuat emoji 17",
+        "kata_per_butir": (None, 35.0),  # tiga kali rerata grup tertinggi (11,7)
+        "titik_akhir": (None, 18.0),    # grup curhat 16 persen
+        "awal_kapital": (20.0, 85.0),   # komentar 72 persen, balasan 24
+        "umpatan_lepas": (None, 8.0),   # korpus 6,5; pendalaman 6,3
+        "acuan": "median 5 kata; komentar awal kapital 72 persen, balasan awal huruf "
+                 "kecil 73; berakhir titik 5 sampai 9; memuat emoji 18",
     },
     "tiktok": {
-        "partikel": (None, 9.0),        # [T] tidak dihitung per kata
-        "singkatan": (None, 80.0),      # [T] vokal dibuang lebih sering daripada platform lain
-        "cakap": (50.0, None),          # [T]
-        "emoji": (None, 12.0),          # [T] 30 persen komentar beremoji, median 4 kata
-        "panjang_huruf": (None, 5.0),   # [T]
-        "formal": (None, 5.0),          # [T]
+        "partikel": (None, 7.0),        # korpus 4,1 per 100 kata
+        "singkatan": (None, 55.0),      # korpus 31 persen, setara Facebook
+        "cakap": (50.0, None),          # negasi cakap 94 persen
+        "emoji": (None, 12.0),          # komentar 8,1; balasan 5,2
+        "panjang_huruf": (None, 3.5),   # komentar 1,65; balasan 0,92
+        "formal": (None, 5.0),          # korpus 2,6 per 1.000 kata
         "tagar": (None, 0),
-        "kata_per_butir": (None, 25.0),  # median 4; video berpola median 10
-        "titik_akhir": (None, 5.0),     # korpus 1 persen
-        "awal_kapital": (None, 40.0),   # korpus 16 persen
-        "umpatan_lepas": (None, 8.0),   # [T]
-        "acuan": "median 4 kata; awal huruf kecil 71 persen; berakhir titik 1; memuat "
-                 "emoji 30",
+        "kata_per_butir": (None, 25.0),  # rerata 7,1; median 6; video berpola median 10
+        "titik_akhir": (None, 5.0),     # korpus 1 sampai 2 persen
+        "awal_kapital": (None, 40.0),   # korpus 15 sampai 19 persen
+        "umpatan_lepas": (None, 8.0),   # korpus 6,4; yang keras 1,3
+        "acuan": "median 6 kata (balasan 4); awal huruf kecil 75 persen; berakhir titik "
+                 "1; memuat emoji 35",
     },
 }
 

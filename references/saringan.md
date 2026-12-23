@@ -39,10 +39,10 @@ Skill ini hanya memakai cara 1 dan 2. Cara 3 termasuk daftar terlarang di bawah.
 
 | Platform | Umpatan per 1.000 kata | Catatan |
 |---|---|---|
-| X | 8,0 (9,3 dengan daftar diperluas) | tertinggi di utas viral dan debat; curhat dan kerja 1,8 |
-| Facebook Groups | 6,5 | umpatan keras saja sekitar 3,2 |
-| Komentar TikTok | rendah, tidak dihitung per kata | sering disensor penulisnya sendiri dengan bintang |
-| Threads | sekitar 1,3 | hampir tidak ada di curhat dan saran |
+| X | 8,0 di utas (9,3 dengan daftar diperluas); 4,9 di balasan hasil pencarian | 8 persen post memuat umpatan, merata di politik, bola, dan curhat; yang keras lebih banyak daripada keluarga *jir* |
+| Facebook Groups | 6,5; pendalaman 6,3 | lebih dari separuhnya keluarga *jir*; umpatan keras saja sekitar 3,2 |
+| Komentar TikTok | 6,4 | kebanyakan keluarga *jir*; yang keras 1,3; sering disensor penulisnya sendiri dengan bintang |
+| Threads | 1,3 sampai 2,2 | 2,5 persen balasan; hampir tidak ada di curhat dan saran, mengelompok di utas receh (11 persen balasan) |
 
 Artinya di mode lepas pun satu post biasanya memuat **paling banyak satu** umpatan, dan
 kebanyakan post tidak memuat sama sekali. Di Threads mode lepas hampir tidak berbeda

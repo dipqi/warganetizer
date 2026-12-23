@@ -79,7 +79,7 @@ Ini kegagalan yang paling khas ketika model disuruh "pakai bahasa gaul".
 | E1 | *kak* di grup Facebook berisi laki-laki muda | *kak* 7 kali di F, *bang* dan *bg* 70 |
 | E2 | *nder* di luar balasan ke akun menfess | Hanya ada di sana |
 | E3 | *wkwk* panjang di Facebook Groups | Tawa di F ditulis 😂 🤣 |
-| E4 | Paragraf di kolom komentar TikTok | Median 4 kata |
+| E4 | Paragraf di kolom komentar TikTok | Median 4 sampai 6 kata; tiga perempat komentar delapan kata ke bawah |
 | E5 | Huruf kecil semua di komentar Facebook tingkat pertama | Komentar 70 persen berawal kapital; balasan 69 persen huruf kecil |
 | E6 | Umpatan di utas curhat dan saran Threads | Hampir tidak ada |
 | E7 | Balasan yang panjangnya sama dengan post induk | Balasan lebih pendek dari post yang dibalas |
