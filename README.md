@@ -112,8 +112,26 @@ Hasilnya ada di `portable/dist/`:
 Skills. Berkas itu arsip ZIP dengan folder `warganetizer-indonesia/` di akarnya; bila
 pengunggah menolak ekstensi `.skill`, ganti namanya menjadi `.zip` tanpa mengubah isinya.
 
-**Claude Code.** Repo ini sendiri sudah berbentuk folder skill, jadi cukup di-clone ke
-direktori skill pribadi:
+**Claude Code, lewat plugin.** Repo ini juga berlaku sebagai marketplace plugin. Jalankan
+dua perintah ini di dalam Claude Code:
+
+```
+/plugin marketplace add dipqi/warganetizer-indonesia
+/plugin install warganetizer-indonesia@dipqi
+```
+
+Di Claude Code 2.1.275 atau lebih baru, cukup satu perintah:
+
+```
+/plugin install warganetizer-indonesia --marketplace dipqi/warganetizer-indonesia
+```
+
+Skill-nya lalu muncul sebagai `warganetizer-indonesia:warganetizer-indonesia`. Manifesnya
+ada di `.claude-plugin/` dan sudah lolos `claude plugin validate`; pemasangan dari GitHub
+belum diuji.
+
+**Claude Code, tanpa plugin.** Repo ini sendiri sudah berbentuk folder skill, jadi cukup
+di-clone ke direktori skill pribadi:
 
 ```bash
 git clone https://github.com/dipqi/warganetizer-indonesia.git ~/.claude/skills/warganetizer-indonesia
