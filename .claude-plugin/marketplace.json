@@ -8,7 +8,7 @@
     {
       "name": "warganetizer",
       "source": "./",
-      "description": "Skill untuk menulis ulang teks menjadi bahasa warganet Indonesia per platform, dengan mode disaring dan lepas."
+      "description": "Skill untuk menulis ulang teks menjadi bahasa warganet Indonesia, gaya campuran atau per platform, dengan mode disaring dan lepas. Termasuk perintah langsung warganetizer-filter dan warganetizer-unfiltered."
     }
   ]
 }

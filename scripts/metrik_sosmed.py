@@ -3,7 +3,7 @@
 metrik_sosmed.py - pengukur gaya teks sosmed bahasa Indonesia untuk skill
 warganetizer.
 
-Versi 0.2 (skill 0.2.0), 24 Desember 2026. Diadaptasi dari scripts/metrik.py milik
+Versi 0.3 (skill 0.3.0), 24 Desember 2026. Diadaptasi dari scripts/metrik.py milik
 humanizer-indonesia 1.7.3 (Pribadi Mumpuni Adhi, MIT). Yang dipertahankan: bentuk dict
 PRESET berisi rentang (min, maks), fungsi status, dan prinsip bahwa ambang diambil dari
 nilai yang benar-benar muncul di korpus. Yang diganti: seluruh metrik akademik (verba
@@ -25,6 +25,7 @@ Sumber ambang ada di references/voice-*.md dan riset/. Sejak 0.2.0 semua ambang 
 berasal dari ukuran langsung; ambang terlalu_gaul() tetap penilaian penyusun.
 
 Pakai:
+    python scripts/metrik_sosmed.py draf.txt                     (preset umum, disaring)
     python scripts/metrik_sosmed.py draf.txt --platform threads --mode disaring
     cat draf.txt | python scripts/metrik_sosmed.py - --platform x --mode lepas
 """
@@ -181,6 +182,24 @@ PRESET = {
         "umpatan_lepas": (None, 8.0),   # korpus 6,4; yang keras 1,3
         "acuan": "median 6 kata (balasan 4); awal huruf kecil 75 persen; berakhir titik "
                  "1; memuat emoji 35",
+    },
+    # Campuran, dipakai bila platform tidak disebut. Tidak punya korpus sendiri: kepadatan
+    # penanda memakai plafon paling ketat dari empat platform, bentuk memakai rentang
+    # paling longgar. Rinciannya di references/voice-umum.md.
+    "umum": {
+        "partikel": (None, 7.0),        # sama di keempat platform
+        "singkatan": (None, 50.0),      # paling ketat: Facebook
+        "cakap": (50.0, None),
+        "emoji": (None, 6.0),           # paling ketat: X
+        "panjang_huruf": (None, 1.5),   # paling ketat: Facebook
+        "formal": (None, 5.0),
+        "tagar": (None, 0),
+        "kata_per_butir": (None, 80.0),  # paling longgar: X
+        "titik_akhir": (None, 25.0),    # paling longgar: X
+        "awal_kapital": (None, 90.0),   # tanpa batas bawah: TikTok dominan huruf kecil
+        "umpatan_lepas": (None, 8.0),   # plafon Facebook dan TikTok; X 10, Threads 4
+        "acuan": "median 4 sampai 7 kata (balasan berargumen di X 17); berakhir titik 1 sampai 20 persen; memuat "
+                 "emoji 16 sampai 38; huruf awal mengikuti posisi",
     },
 }
 
@@ -548,7 +567,7 @@ def saran(m, p, mode):
 def main():
     ap = argparse.ArgumentParser(description="Ukur gaya teks sosmed bahasa Indonesia.")
     ap.add_argument("berkas", help="jalur berkas, atau - untuk stdin")
-    ap.add_argument("--platform", default="threads", choices=sorted(PRESET))
+    ap.add_argument("--platform", default="umum", choices=sorted(PRESET))
     ap.add_argument("--mode", default="disaring", choices=["disaring", "lepas"])
     a = ap.parse_args()
     for aliran in (sys.stdout, sys.stdin):

@@ -1,13 +1,13 @@
 ---
 name: warganetizer
-description: "Menulis ulang teks apa pun (keluaran AI, pengumuman, berita, tulisan formal) menjadi bahasa warganet Indonesia yang sebenarnya di Threads, X, Facebook Groups, atau komentar TikTok, tanpa mengubah isi. Dua mode: disaring (tanpa umpatan) dan lepas. Trigger: /warganetizer, bikin versi sosmed, bahasa gaul, biar kayak orang ngetwit, jadiin komentar tiktok, bahasa threads, bikin santai kayak warganet, cek gaya sosmed. Pakai skill ini setiap kali pengguna minta teks dibuat terdengar seperti orang Indonesia di sosmed atau minta draf sosmednya dicek, walau nama skill tidak disebut."
+description: "Menulis ulang teks apa pun (keluaran AI, pengumuman, berita, tulisan formal) menjadi bahasa warganet Indonesia yang sebenarnya, tanpa mengubah isi. Tanpa menyebut platform hasilnya gaya campuran yang wajar di mana pun; bisa juga khusus Threads, X, Facebook Groups, atau komentar TikTok. Dua mode: disaring (tanpa umpatan) dan lepas. Trigger: /warganetizer, bikin versi sosmed, bahasa gaul, bahasa warganet, biar kayak orang ngetwit, jadiin komentar tiktok, bahasa threads, bikin santai kayak warganet, cek gaya sosmed. Pakai skill ini setiap kali pengguna minta teks dibuat terdengar seperti orang Indonesia di sosmed atau minta draf sosmednya dicek, walau nama skill dan platformnya tidak disebut."
 license: MIT
 compatibility: "Langkah mengukur memakai Python 3 (pustaka standar). Tanpa Python, langkah itu ditulis tidak diukur dan sisanya tetap jalan."
 ---
 
 # Warganetizer
 
-**Versi 0.2.0, 24 Desember 2026.** Untuk memastikan versi mana yang aktif, tanya saja
+**Versi 0.3.0, 24 Desember 2026.** Untuk memastikan versi mana yang aktif, tanya saja
 "warganetizer versi berapa" dan jawabannya diambil dari baris ini.
 
 Turunan dari [humanizer-indonesia](https://github.com/adhiprib/humanizer-indonesia) 1.7.3
@@ -24,7 +24,9 @@ dari korpus yang sama sekali baru: 3.805 komentar dan balasan dari 20 grup Faceb
 2.625 komentar dan balasan TikTok dengan hitungan per kata, 2.050 balasan Threads di
 delapan klaster baru, dan 679 post X bertanggal 2026. Ambang TikTok tidak lagi perkiraan,
 beberapa plafon digeser mengikuti klaster tertinggi yang baru, dan kamus mendapat kolom
-TikTok (bagian 14).
+TikTok (bagian 14). 0.3.0 preset umum, yaitu campuran empat platform yang dipakai bila
+platform tidak disebut, sehingga skill langsung memproses tanpa bertanya; ditambah dua
+perintah langsung, `/warganetizer-filter` dan `/warganetizer-unfiltered`.
 
 ## Kapan skill ini dipakai
 
@@ -76,11 +78,20 @@ Tidak dipakai untuk:
 
 | Hal | Pilihan | Bila tidak disebut |
 |---|---|---|
-| Platform | Threads, X, Facebook Groups, komentar TikTok | tanyakan sekali |
-| Posisi | post, komentar atau balasan, balasan atas komentar | anggap balasan |
+| Platform | umum (campuran), Threads, X, Facebook Groups, komentar TikTok | umum |
+| Posisi | post, komentar atau balasan atas post, balasan atas komentar orang | komentar atau balasan atas post |
 | Mode | disaring, lepas | disaring |
 | Sikap | netral, kesal, senang, meledek, khawatir | ikuti teks sumber; sumber netral berarti hasil netral |
 | Konteks | membalas siapa, topik atau utas apa, video tentang apa | tulis tanpa sapaan (*kak*, *bang*, *nder*), karena sapaan butuh lawan bicara |
+
+**Langsung proses.** Tidak satu pun dari lima hal ini wajib ditanyakan. Kalau pengguna
+hanya memanggil skill dan memberi teks, kerjakan dengan nilai di kolom kanan dan serahkan
+hasilnya. Satu-satunya alasan untuk bertanya adalah teksnya sendiri tidak ada.
+
+Platform yang tidak disebut berarti preset umum (`references/voice-umum.md`): gaya
+campuran yang wajar di keempat platform, tanpa penanda yang hanya hidup di salah satunya.
+Platform yang tersirat tetap dihitung disebut: *buat ngetwit* berarti X, *komen tiktok*
+berarti komentar TikTok, *grup fb* berarti Facebook Groups, *threads* berarti Threads.
 
 Sikap perlu dikunci karena penanda emosi membawa pendirian. Pengumuman kenaikan tarif
 yang ditulis ulang dengan 😭 atau *anjir* sudah menjadi keluhan, padahal pengguna bisa saja
@@ -103,8 +114,9 @@ sebab-akibat, dan sikap (setuju, menolak, ragu). Daftar ini dipakai lagi di Lang
 
 ### Langkah 3. Baca rujukan
 
-- Satu preset platform: `references/voice-threads.md`, `references/voice-x.md`,
-  `references/voice-fbgroup.md`, atau `references/voice-tiktok-komentar.md`.
+- Satu preset: `references/voice-umum.md` bila platform tidak disebut, atau preset
+  platformnya: `references/voice-threads.md`, `references/voice-x.md`,
+  `references/voice-fbgroup.md`, `references/voice-tiktok-komentar.md`.
 - `references/kamus-gaul.md` untuk memilih bentuk kata.
 - `references/id-sosmed-tells.md`, termasuk bagian G.
 - `references/saringan.md` untuk mode.
@@ -167,11 +179,11 @@ hitungan langsung, dan belum ditinjau penutur lain.
 Simpan draf ke berkas teks di mana saja, lalu jalankan dari folder skill:
 
 ```
-python scripts/metrik_sosmed.py jalur/ke/draf.txt --platform threads --mode disaring
+python scripts/metrik_sosmed.py jalur/ke/draf.txt --platform umum --mode disaring
 ```
 
-Pilihan `--platform`: `threads`, `x`, `fbgroup`, `tiktok`. Pilihan `--mode`: `disaring`,
-`lepas`. Satu butir satu paragraf, dipisah baris kosong.
+Pilihan `--platform`: `umum` (bawaan), `threads`, `x`, `fbgroup`, `tiktok`. Pilihan
+`--mode`: `disaring`, `lepas`. Satu butir satu paragraf, dipisah baris kosong.
 
 Untuk teks di bawah 30 kata, angka per 100 kata kasar; baca hitungan mentahnya di dalam
 kurung. Baris berstatus *LULUS (hitungan kecil)* lolos karena jumlahnya terlalu sedikit
@@ -190,14 +202,32 @@ yang terlanjur "diperbaiki" padahal wajar.
 
 1. Hasil, siap salin, di dalam blok kutipan. Beberapa butir ditulis terpisah.
 2. Satu baris keterangan: platform, posisi, mode, sikap.
-3. Hanya bila ada: fakta yang tidak termuat, kata kasar yang dibuang, atau bagian sumber
-   yang dilewati karena daftar terlarang.
+3. Hanya bila ada: fakta yang tidak termuat, kata kasar yang dibuang, bagian sumber yang
+   dilewati karena daftar terlarang, atau kejanggalan di sumber (misalnya hari dan tanggal
+   yang tidak cocok). Kejanggalan ditulis apa adanya dan disebut dalam satu baris, tidak
+   dibetulkan diam-diam.
 4. Tabel metrik hanya bila pengguna meminta atau bila ada baris PERIKSA yang sengaja
    dibiarkan.
 
 Jangan menambahkan penjelasan gaya, tips, atau tawaran variasi kecuali diminta. Kalau
 pengguna minta beberapa pilihan, beri tiga yang benar-benar berbeda sudut, bukan tiga
 susunan kata dari kalimat yang sama.
+
+## Perintah langsung
+
+Dua skill pendamping menjalankan alur yang sama dengan setelan terkunci dan tanpa
+bertanya:
+
+| Perintah | Platform | Mode |
+|---|---|---|
+| `/warganetizer-filter` | umum | disaring |
+| `/warganetizer-unfiltered` | umum | lepas |
+
+Keduanya dipasang sebagai skill tersendiri. Bila yang terpasang hanya skill ini dan pesan
+pengguna diawali salah satu nama itu, perlakukan sama: teks sesudahnya langsung ditulis
+ulang dengan preset umum dan mode tersebut. Mengetik `/warganetizer-unfiltered` adalah
+pilihan mode lepas dari pengguna, jadi aturan mutlak 3 terpenuhi; daftar terlarang dan
+"lepas mengizinkan, tidak mewajibkan" tetap berlaku.
 
 ## Memeriksa draf milik pengguna
 
@@ -252,6 +282,7 @@ Polanya: B1, B2, B3, B4, B10, D2, D3, dan angka "lebih dari dua tahun" bergeser 
 
 | Berkas | Isi |
 |---|---|
+| `references/voice-umum.md` | Preset umum: campuran empat platform, dipakai bila platform tidak disebut |
 | `references/voice-threads.md` | Preset Threads |
 | `references/voice-x.md` | Preset X |
 | `references/voice-fbgroup.md` | Preset Facebook Groups, komentar dan balasan dipisah |
@@ -274,5 +305,7 @@ Polanya: B1, B2, B3, B4, B10, D2, D3, dan angka "lebih dari dua tahun" bergeser 
   video jualan dan siaran langsung belum terwakili.
 - X membatasi pencarian, jadi balasan bertanggal 2026 hanya 679 post dan klaster kerja
   serta fandomnya tipis.
+- Preset umum diturunkan dari empat preset platform, bukan dari korpus tersendiri, dan
+  belum dinilai penutur lain.
 - Skill ini tidak menjanjikan teksnya lolos detektor AI atau saringan platform, dan tidak
   dibuat untuk itu.

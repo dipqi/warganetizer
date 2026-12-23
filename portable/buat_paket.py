@@ -20,6 +20,11 @@ yang dicabangkan antar-penyedia AI.
    ZIP datar untuk Project ChatGPT, Custom GPT, dan Gem di Gemini. INSTRUKSI.md ditempel
    ke kolom instruksi, berkas lainnya diunggah satu per satu.
 
+   Dua perintah langsung ikut dibuat dengan cara yang sama: warganetizer-filter.skill
+   dan warganetizer-unfiltered.skill. Sumbernya skills/<nama>/SKILL.md, yang hanya berisi
+   setelan terkunci; di sini aturan lengkap dari SKILL.md akar ditempelkan di bawahnya,
+   supaya tiap paket berdiri sendiri dan tidak ada aturan yang disalin tangan.
+
 4. warganetizer-gemini-skill.zip, beserta folder gemini/warganetizer/
    Skill untuk aplikasi Gemini. Semua berkas di akar, tanpa subfolder dan tanpa skrip,
    mengikuti temuan upstream bahwa Gemini Chat menolak menjalankan skill yang memuat
@@ -47,10 +52,14 @@ INSTRUKSI = PORTABLE / "INSTRUKSI.md"
 METRIK = AKAR / "scripts" / "metrik_sosmed.py"
 LISENSI = AKAR / "LICENSE"
 
+PERINTAH = ["warganetizer-filter", "warganetizer-unfiltered"]
+PENANDA_ALUR = "\n## Alur\n"
+
 BERKAS_RUJUKAN = [
     "id-sosmed-tells.md",
     "kamus-gaul.md",
     "saringan.md",
+    "voice-umum.md",
     "voice-threads.md",
     "voice-x.md",
     "voice-fbgroup.md",
@@ -115,7 +124,7 @@ def kolom_frontmatter(frontmatter):
     return kolom
 
 
-def validasi_skill(folder):
+def validasi_skill(folder, nama_wajib=NAMA):
     """Periksa syarat unggah skill: satu SKILL.md, frontmatter sah, rujukan ada."""
     daftar = list(folder.rglob("SKILL.md"))
     if daftar != [folder / "SKILL.md"]:
@@ -127,8 +136,8 @@ def validasi_skill(folder):
     if asing:
         raise SystemExit("Kunci frontmatter tidak dikenal: " + ", ".join(sorted(asing)))
     nama, deskripsi = kolom.get("name", ""), kolom.get("description", "")
-    if nama != NAMA or nama != folder.name:
-        raise SystemExit("name di frontmatter harus sama dengan nama folder: " + NAMA)
+    if nama != nama_wajib or nama != folder.name:
+        raise SystemExit("name di frontmatter harus sama dengan nama folder: " + nama_wajib)
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", nama) or len(nama) > MAKS_NAMA:
         raise SystemExit("name harus huruf kecil, angka, dan tanda hubung, paling banyak 64")
     if not deskripsi or len(deskripsi) > MAKS_DESKRIPSI or "<" in deskripsi or ">" in deskripsi:
@@ -182,6 +191,43 @@ def buat_claude():
         for p in isi:
             z.write(p, p.relative_to(folder.parent).as_posix())
     return keluaran, folder, [p.relative_to(folder.parent).as_posix() for p in isi], info
+
+
+def sumber_perintah(nama):
+    return AKAR / "skills" / nama / "SKILL.md"
+
+
+def buat_perintah(nama):
+    """Skill perintah langsung yang berdiri sendiri: setelan terkunci dari
+    skills/<nama>/SKILL.md, lalu aturan lengkap dari SKILL.md akar."""
+    frontmatter, isi = pisah_frontmatter(baca(sumber_perintah(nama)))
+    if isi.count(PENANDA_ALUR) != 1:
+        raise SystemExit("skills/%s/SKILL.md harus memuat tepat satu bagian '## Alur'" % nama)
+    kepala = isi.split(PENANDA_ALUR)[0].rstrip()
+    sambung = (
+        "## Alur lengkap\n\n"
+        "Sisa berkas ini adalah aturan warganetizer versi %s, disalin utuh oleh\n"
+        "`portable/buat_paket.py`. Setelan terkunci di atas menggantikan tabel Langkah 1.\n"
+        "Selebihnya ikuti apa adanya.\n\n---\n\n" % versi_skill()
+    )
+    folder = DIST / "skill" / nama
+    if folder.exists():
+        shutil.rmtree(folder)
+    (folder / "references").mkdir(parents=True)
+    (folder / "scripts").mkdir()
+    tulis(folder / "SKILL.md",
+          "---\n%s\n---\n\n%s\n\n%s%s" % (frontmatter, kepala, sambung, aturan_lengkap()))
+    for n in BERKAS_RUJUKAN:
+        shutil.copyfile(RUJUKAN / n, folder / "references" / n)
+    shutil.copyfile(METRIK, folder / "scripts" / METRIK.name)
+    shutil.copyfile(LISENSI, folder / "LICENSE")
+    info = validasi_skill(folder, nama)
+    keluaran = DIST / ("%s.skill" % nama)
+    isi_folder = sorted(q for q in folder.rglob("*") if q.is_file())
+    with zipfile.ZipFile(keluaran, "w", zipfile.ZIP_DEFLATED) as z:
+        for q in isi_folder:
+            z.write(q, q.relative_to(folder.parent).as_posix())
+    return keluaran, folder, len(isi_folder), info
 
 
 def buat_satu_berkas():
@@ -250,6 +296,7 @@ def nisbi(p):
 
 def main():
     sumber = [SKILL, INSTRUKSI, METRIK, LISENSI] + [RUJUKAN / n for n in BERKAS_RUJUKAN]
+    sumber += [sumber_perintah(n) for n in PERINTAH]
     hilang = [str(p) for p in sumber if not p.exists()]
     if hilang:
         raise SystemExit("Berkas tidak ditemukan: " + ", ".join(hilang))
@@ -264,6 +311,10 @@ def main():
     print("   folder: %s" % nisbi(folder))
     print("   %d berkas; description %d karakter, SKILL.md %d baris, %d rujukan ada semua"
           % (len(isi), n_desk, n_baris, n_rujuk))
+    for nama in PERINTAH:
+        arsip_p, folder_p, n_berkas, (n_desk_p, n_baris_p, _) = buat_perintah(nama)
+        print("   perintah langsung: %s (%d berkas; description %d karakter, SKILL.md %d baris)"
+              % (nisbi(arsip_p), n_berkas, n_desk_p, n_baris_p))
     satu, bagian = buat_satu_berkas()
     print("\n2. AI apa pun, satu berkas: %s" % nisbi(satu))
     print("   instruksi + %d berkas, %d KB" % (len(bagian), satu.stat().st_size // 1024))

@@ -84,6 +84,7 @@ Ini kegagalan yang paling khas ketika model disuruh "pakai bahasa gaul".
 | E6 | Umpatan di utas curhat dan saran Threads | Hampir tidak ada |
 | E7 | Balasan yang panjangnya sama dengan post induk | Balasan lebih pendek dari post yang dibalas |
 | E8 | Membawa semua fakta ke bentuk yang tidak muat | Pecah jadi komentar dan balasan sendiri, atau laporkan fakta yang tidak termuat |
+| E9 | Penanda khas satu platform di preset umum | *kak* milik Threads dan TikTok, *bang* milik Facebook, *nder* hanya ke menfess, 🗿 hanya di Facebook dan TikTok. Lihat `voice-umum.md` bagian 3 |
 
 ## F. Salah mode
 

@@ -30,10 +30,11 @@ Hasilnya ada di `portable/dist/` (tidak ikut di-commit):
 
 | Keluaran | Untuk | Isi |
 |---|---|---|
-| `warganetizer-portable.zip` | ChatGPT dan Gem | Dua belas berkas tanpa folder: `INSTRUKSI.md`, `SKILL.md`, delapan berkas rujukan, `metrik_sosmed.py`, `LICENSE` |
-| `warganetizer.skill` dan folder `skill/warganetizer/` | Claude dan agen berformat Agent Skills | `SKILL.md`, `references/` (delapan berkas), `scripts/metrik_sosmed.py`, `LICENSE` |
-| `warganetizer-satu-berkas.md` | AI apa pun tanpa sistem skill | Instruksi, aturan lengkap, dan delapan berkas rujukan dalam satu berkas |
-| `warganetizer-gemini-skill.zip` dan folder `gemini/warganetizer/` | Skill aplikasi Gemini | `SKILL.md` (dibangkitkan dari `INSTRUKSI.md`), `aturan-lengkap.md`, delapan berkas rujukan, `LICENSE.txt` |
+| `warganetizer-portable.zip` | ChatGPT dan Gem | Tiga belas berkas tanpa folder: `INSTRUKSI.md`, `SKILL.md`, sembilan berkas rujukan, `metrik_sosmed.py`, `LICENSE` |
+| `warganetizer.skill` dan folder `skill/warganetizer/` | Claude dan agen berformat Agent Skills | `SKILL.md`, `references/` (sembilan berkas), `scripts/metrik_sosmed.py`, `LICENSE` |
+| `warganetizer-filter.skill` dan `warganetizer-unfiltered.skill`, beserta foldernya di `skill/` | Claude: dua perintah langsung | Setelan terkunci ditambah aturan lengkap, `references/`, `scripts/metrik_sosmed.py`, `LICENSE` |
+| `warganetizer-satu-berkas.md` | AI apa pun tanpa sistem skill | Instruksi, aturan lengkap, dan sembilan berkas rujukan dalam satu berkas |
+| `warganetizer-gemini-skill.zip` dan folder `gemini/warganetizer/` | Skill aplikasi Gemini | `SKILL.md` (dibangkitkan dari `INSTRUKSI.md`), `aturan-lengkap.md`, sembilan berkas rujukan, `LICENSE.txt` |
 
 Delapan berkas rujukan: `id-sosmed-tells.md`, `kamus-gaul.md`, `saringan.md`,
 `voice-threads.md`, `voice-x.md`, `voice-fbgroup.md`, `voice-tiktok-komentar.md`,
@@ -58,9 +59,10 @@ mengujinya ulang. Di paket itu Langkah 6 selalu berakhir pada *tidak diukur*.
 2. Tempel isi `INSTRUKSI.md` ke instruksi Project. Bila kolomnya terlalu pendek, unggah
    `INSTRUKSI.md` sebagai berkas dan tulis di kolom instruksi bahwa berkas itu wajib
    dibaca dan diikuti.
-3. Unggah `SKILL.md`, delapan berkas rujukan, dan `metrik_sosmed.py` sebagai berkas
+3. Unggah `SKILL.md`, sembilan berkas rujukan, dan `metrik_sosmed.py` sebagai berkas
    Project.
-4. Mulai percakapan dari dalam Project, lalu sebut platform dan modenya, misalnya
+4. Mulai percakapan dari dalam Project dan tempel teksnya. Tanpa keterangan hasilnya gaya
+   campuran mode disaring; platform dan mode boleh disebut, misalnya
    "jadiin balasan X, mode lepas".
 
 Berkas yang diunggah ke Project berfungsi sebagai rujukan. Mengunggah `SKILL.md` ke
@@ -71,7 +73,7 @@ Project tidak sama dengan memasangnya sebagai skill.
 Pakai jalur ini bila editor Custom GPT masih tersedia di akun Anda.
 
 1. **Instructions**: tempel seluruh isi `INSTRUKSI.md`.
-2. **Knowledge**: unggah `SKILL.md` dan delapan berkas rujukan. Aturan yang wajib dipatuhi
+2. **Knowledge**: unggah `SKILL.md` dan sembilan berkas rujukan. Aturan yang wajib dipatuhi
    sudah ada di Instructions, karena isi Knowledge hanya dicari saat diperlukan.
 3. Aktifkan kapabilitas analisis data bila ingin skrip metrik dijalankan, dan lampirkan
    `metrik_sosmed.py` langsung di percakapan bila skrip tidak dapat diakses dari Knowledge.
@@ -82,8 +84,8 @@ Pakai jalur ini bila editor Custom GPT masih tersedia di akun Anda.
 1. Jalankan `buat_paket.py`.
 2. Di Gemini, buka pengelola skill dan unggah `warganetizer-gemini-skill.zip`,
    atau folder `gemini/warganetizer/` bila unggah folder tersedia.
-3. Di chat, ketik `@`, pilih warganetizer, lalu tempel teks dan sebut platform
-   serta modenya.
+3. Di chat, ketik `@`, pilih warganetizer, lalu tempel teks. Platform dan mode boleh
+   disebut; tanpa itu hasilnya gaya campuran mode disaring.
 
 ## Gemini melalui Gem
 
@@ -99,9 +101,11 @@ Untuk chatbot atau API yang tidak punya Project, Knowledge, atau skill:
 1. Jalankan `buat_paket.py`.
 2. Lampirkan `warganetizer-satu-berkas.md` ke percakapan dan tulis "ikuti berkas
    ini", atau jadikan isinya prompt sistem.
-3. Sebut platform dan modenya seperti biasa.
+3. Tempel teksnya. Platform dan mode boleh disebut; tanpa itu hasilnya gaya campuran mode
+   disaring. Pesan yang diawali `/warganetizer-filter` atau `/warganetizer-unfiltered`
+   langsung diproses dengan mode itu.
 
-Berkas itu sekitar 65 KB. Model dengan jendela konteks kecil mungkin tidak memuatnya
+Berkas itu sekitar 92 KB. Model dengan jendela konteks kecil mungkin tidak memuatnya
 utuh; untuk model seperti itu tempel `INSTRUKSI.md` saja, dengan catatan rujukan rinci
 tidak tersedia. Jalur ini belum diuji di penyedia mana pun.
 

@@ -1,13 +1,23 @@
 # Warganetizer
 
-Skill untuk menulis ulang teks apa pun menjadi bahasa warganet Indonesia yang sebenarnya:
-balasan Threads, balasan X, komentar grup Facebook, atau komentar TikTok. Isi dan faktanya
-tidak berubah; yang berubah cara bicaranya.
+Skill untuk menulis ulang teks apa pun menjadi bahasa warganet Indonesia yang sebenarnya.
+Tinggal panggil dan tempel teksnya: tanpa menyebut platform, hasilnya gaya campuran yang
+wajar di mana pun. Bisa juga khusus balasan Threads, balasan X, komentar grup Facebook,
+atau komentar TikTok. Isi dan faktanya tidak berubah; yang berubah cara bicaranya.
+
+| Perintah | Hasil |
+|---|---|
+| `/warganetizer` | Gaya campuran, tanpa umpatan. Platform dan mode boleh disebut |
+| `/warganetizer-filter` | Langsung proses: gaya campuran, tanpa umpatan |
+| `/warganetizer-unfiltered` | Langsung proses: gaya campuran, umpatan umum boleh |
 
 ```
 Sumber   : Mulai 1 Februari, tarif parkir motor di stasiun naik dari Rp2.000 menjadi
            Rp5.000 per hari. Pembayaran hanya dapat dilakukan secara nontunai.
 Sikap    : kesal (disebut pengguna; tanpa itu hasilnya netral)
+
+Campuran : Parkir motor di stasiun mulai 1 Feb jadi 5rb sehari, tadinya 2rb. Bayarnya
+           cuma bisa nontunai pula 😭
 
 Threads  : Parkir motor di stasiun mulai 1 Feb jadi 5rb sehari, tadinya 2rb. Bayarnya
            cuma bisa nontunai pula 😭
@@ -79,7 +89,8 @@ Tiga temuan yang paling mengubah cara skill ini menulis:
 | Jalur | Isi |
 |---|---|
 | `SKILL.md` | Aturan dan alur kerja delapan langkah |
-| `references/voice-*.md` | Preset suara per platform dan kerangka preset pribadi |
+| `references/voice-*.md` | Preset suara: umum (campuran), empat platform, dan kerangka preset pribadi |
+| `skills/` | Dua perintah langsung: `warganetizer-filter` dan `warganetizer-unfiltered` |
 | `references/kamus-gaul.md` | Leksikon dengan hitungan per platform |
 | `references/id-sosmed-tells.md` | Katalog pola teks yang pura-pura warganet, plus daftar yang bukan tanda mesin |
 | `references/saringan.md` | Dua mode dan daftar terlarang |
@@ -107,7 +118,8 @@ Hasilnya ada di `portable/dist/`:
 | Dipakai di | Paket | Skrip metrik |
 |---|---|---|
 | **Claude** (web, desktop, HP) | `warganetizer.skill` | Jalan bila eksekusi kode aktif |
-| **Claude Code** dan Claude Agent SDK | folder `skill/warganetizer/` | Jalan |
+| **Claude**, perintah langsung | `warganetizer-filter.skill` dan `warganetizer-unfiltered.skill` | Jalan bila eksekusi kode aktif |
+| **Claude Code** dan Claude Agent SDK | folder `skill/warganetizer/`, `skill/warganetizer-filter/`, `skill/warganetizer-unfiltered/` | Jalan |
 | Agen lain berformat Agent Skills | folder `skill/warganetizer/` | Bergantung agennya |
 | ChatGPT (Project, Custom GPT) dan Gem | `warganetizer-portable.zip` | Jalan bila alat Python tersedia |
 | Aplikasi Gemini (skill) | `warganetizer-gemini-skill.zip` | Tidak disertakan |
@@ -133,9 +145,15 @@ Di Claude Code 2.1.275 atau lebih baru, cukup satu perintah:
 /plugin install warganetizer --marketplace dipqi/warganetizer
 ```
 
-Skill-nya lalu muncul sebagai `warganetizer:warganetizer`. Manifesnya
-ada di `.claude-plugin/` dan sudah lolos `claude plugin validate`; pemasangan dari GitHub
-belum diuji.
+Plugin ini memuat tiga skill: `warganetizer:warganetizer`,
+`warganetizer:warganetizer-filter`, dan `warganetizer:warganetizer-unfiltered`. Lewat
+plugin, nama perintahnya memakai awalan itu. Supaya bisa mengetik `/warganetizer-filter`
+dan `/warganetizer-unfiltered` persis begitu, pasang keduanya sebagai skill pribadi
+(bagian "Dua perintah langsung" di bawah).
+
+Manifesnya ada di `.claude-plugin/` dan sudah lolos `claude plugin validate`. Pemasangan
+dari folder lokal sudah dicoba dan ketiga skill terdaftar; pemasangan dari GitHub belum
+diuji.
 
 **Claude Code, tanpa plugin.** Repo ini sendiri sudah berbentuk folder skill, jadi cukup
 di-clone ke direktori skill pribadi:
@@ -154,6 +172,20 @@ Untuk memperbarui, jalankan `git pull` di folder itu. Supaya hanya berlaku di sa
 proyek, clone ke `.claude/skills/warganetizer` di dalam proyek tersebut. Bila
 ingin folder yang lebih ramping, salin `portable/dist/skill/warganetizer/`
 hasil `buat_paket.py`, atau ekstrak berkas `.skill` dari halaman rilis.
+
+**Dua perintah langsung.** `/warganetizer-filter` dan `/warganetizer-unfiltered` adalah
+skill tersendiri yang masing-masing sudah memuat aturan lengkap, jadi bisa dipasang tanpa
+skill utama. Ekstrak `warganetizer-filter.skill` dan `warganetizer-unfiltered.skill` dari
+halaman rilis (keduanya arsip ZIP) ke direktori skill pribadi, sehingga menjadi:
+
+```
+~/.claude/skills/warganetizer-filter/SKILL.md
+~/.claude/skills/warganetizer-unfiltered/SKILL.md
+```
+
+Atau salin dua folder itu dari `portable/dist/skill/` sesudah menjalankan `buat_paket.py`.
+Di Claude web, desktop, dan HP, unggah kedua berkas `.skill` itu lewat pengaturan Skills
+seperti skill utama.
 
 Folder skill hasil `buat_paket.py` hanya memuat yang dibaca saat bekerja: `SKILL.md`,
 `references/`, `scripts/`, dan `LICENSE`. Catatan riset dan folder `portable/` tidak ikut.
@@ -184,10 +216,12 @@ Lihat [`portable/README.md`](portable/README.md). Kedua paket itu belum diuji pa
 ### AI lain apa pun
 
 `warganetizer-satu-berkas.md` memuat instruksi dan semua rujukan dalam satu
-berkas Markdown (sekitar 65 KB). Pakai salah satu cara:
+berkas Markdown (sekitar 92 KB). Pakai salah satu cara:
 
 - **Chatbot** (DeepSeek, Grok, Copilot, Meta AI, Qwen, dan lainnya): lampirkan berkas itu
-  ke percakapan, lalu tulis "ikuti berkas ini" diikuti teks dan platformnya.
+  ke percakapan, lalu tulis "ikuti berkas ini" diikuti teksnya. Pesan yang diawali
+  `/warganetizer-filter` atau `/warganetizer-unfiltered` langsung diproses dengan mode
+  itu.
 - **API atau model lokal:** jadikan isi berkas itu prompt sistem.
 
 Di jalur ini skrip metrik tidak ikut, jadi langkah mengukur ditulis *tidak diukur*.
@@ -196,14 +230,40 @@ yang sebenarnya, jalankan `scripts/metrik_sosmed.py` di komputer.
 
 ## Cara memakai
 
-Minta dalam bahasa biasa dan sebut platformnya:
+Paling singkat: panggil skill dan tempel teksnya. Tidak ada yang ditanyakan balik.
+
+```
+/warganetizer Mulai 1 Februari, tarif parkir motor di stasiun naik dari Rp2.000
+menjadi Rp5.000 per hari.
+```
+
+Tanpa keterangan apa pun, hasilnya gaya campuran dalam mode disaring. Gaya campuran
+mengambil yang sama di keempat platform: kalimat pendek tanpa titik di akhir, bentuk
+lengkap yang dominan, paling banyak satu emoji, tanpa sapaan *kak* atau *bang*. Rinciannya
+di [`references/voice-umum.md`](references/voice-umum.md).
+
+Keterangan boleh ditambahkan dalam bahasa biasa:
 
 - "jadiin balasan Threads"
 - "bikin versi X, mode lepas"
 - "ini buat komentar di grup FB, balas komentar orang"
+- "sikapnya kesal"
 - "cek draf ini, masih kayak AI ga"
 
-Tanpa keterangan mode, hasilnya mode disaring.
+### Dua perintah langsung
+
+| Perintah | Platform | Mode | Bertanya balik |
+|---|---|---|---|
+| `/warganetizer-filter` | campuran | disaring | tidak |
+| `/warganetizer-unfiltered` | campuran | lepas | tidak |
+
+Ketik perintahnya, tempel teksnya, selesai. Kalau teksnya sudah ada di percakapan, cukup
+perintahnya saja. Keterangan tetap boleh diselipkan (`/warganetizer-unfiltered sikapnya
+kesal: ...`), tetapi mode tidak bisa ditukar dari dalam perintah: yang satu selalu
+disaring, yang satu selalu lepas.
+
+Di ChatGPT, Gemini, dan AI lain yang tidak punya perintah garis miring, ketik saja nama
+perintahnya di awal pesan; instruksi portabel mengenalinya.
 
 ### Memakai mode lepas (tanpa saringan)
 
@@ -213,6 +273,7 @@ Mode lepas tidak pernah aktif sendiri. Sebut di permintaan:
 - "jadiin komentar grup FB, ga usah disaring, sikapnya kesal"
 - "versi tanpa saringan dong"
 - `/warganetizer` lalu "mode lepas, buat balasan Threads"
+- `/warganetizer-unfiltered` lalu teksnya, tanpa keterangan lain
 
 Kata yang dikenali: *mode lepas*, *tanpa saringan*, *ga usah disaring*, *unfiltered*,
 *boleh kasar*. Minta "lebih gaul" atau "lebih santai" tidak mengaktifkannya; itu soal
@@ -267,8 +328,8 @@ python scripts/metrik_sosmed.py draf.txt --platform x --mode lepas
 python scripts/metrik_sosmed.py draf.txt --platform threads --mode disaring
 ```
 
-Pilihan `--platform`: `threads`, `x`, `fbgroup`, `tiktok`. Pilihan `--mode`: `disaring`,
-`lepas`. Satu butir satu paragraf, dipisah baris kosong. Lulus semua baris tidak
+Pilihan `--platform`: `umum` (bawaan), `threads`, `x`, `fbgroup`, `tiktok`. Pilihan
+`--mode`: `disaring`, `lepas`. Satu butir satu paragraf, dipisah baris kosong. Lulus semua baris tidak
 membuktikan teksnya terdengar asli; skrip ini menangkap kegagalan yang bisa dihitung.
 
 ## Memakai suara sendiri
@@ -291,6 +352,9 @@ Preset pribadi menang atas preset platform.
   belum terwakili.
 - **X membatasi pencarian.** Balasan bertanggal 2026 hanya 679 post, dan post terbaru yang
   bisa dibaca bertanggal pertengahan Oktober 2026.
+- **Gaya campuran itu turunan.** Preset umum disusun dari irisan empat preset platform,
+  bukan dari korpus tersendiri, dan belum dinilai penutur lain. Untuk satu platform
+  tertentu, sebut platformnya.
 - **Daftar slang "dugaan basi" belum ditinjau penutur asli.** Dasarnya hanya tidak
   tercatat di korpus.
 
